@@ -640,7 +640,7 @@
 
   // Scroll Reveal Animations (staggered, non-blocking, safe fallback)
   const revealNodes = document.querySelectorAll(
-    ".section-head, .feature-card, .live-console-card, .thin-client-card, .goal-panel, .wallet-panel, .donors-card, .contribute-info, .contrib-form"
+    ".section-head, .feature-card, .live-console-card, .thin-client-card, .guide-card, .goal-panel, .wallet-panel, .donors-card, .contribute-info, .contrib-form"
   );
   if (!prefersReducedMotion && "IntersectionObserver" in window && revealNodes.length > 0) {
     revealNodes.forEach((node, idx) => {

@@ -1245,6 +1245,70 @@ input:focus, select:focus, textarea:focus {
   }
 }
 
+.guide-card {
+  margin-top: 1.5rem;
+  padding: 1.65rem;
+}
+
+.guide-head {
+  margin-bottom: 1.15rem;
+}
+
+.guide-head h3 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 1.18rem;
+}
+
+.guide-head p {
+  margin: 0;
+}
+
+.guide-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.guide-step {
+  padding: 1.05rem;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.guide-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cyan);
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+.guide-step h4 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.guide-step p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+  .guide-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .hero, .donate-layout, .contribute-grid {
