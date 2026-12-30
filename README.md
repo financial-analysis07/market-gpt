@@ -4,7 +4,7 @@ Vercel-ready project website featuring:
 - Overview of **Crypto Scanner AI**: hardware-adaptive tiers (`<4 GB` Android/Termux up to `128 GB+` Multi-GPU Institutional), Crypto + Gold/Silver (`PAXG`, `XAU`, `XAG`) + Stocks (`AAPL`, `TSLA`, `NVDA`, `SPY`), FinRL + GPU MLP & FinBERT NLP, separate Binance & Bybit Portfolio + Wealth Manager, optional Spot/Futures Auto-Trade (Default OFF), and HA failover cluster
 - **Hardware Scaling Matrix** detailing `mobile_light`, `pro_quant`, `deep_quant`, `ultra_quant`, and `institutional_quant` (`128 GB+`)
 - **Public Website & Project Info Repo**: [`financial-analysis07/market-gpt`](https://github.com/financial-analysis07/market-gpt) *(public showcase, architecture overview, donation portal & contributor onboarding — contains no private core trading source code)*
-- **Private Core Codebase & Contributor Access Form** (`/api/contribute`): vetted collaborator onboarding for private source repo `financial-analysis07/market-analyser`
+- **Private Core Codebase & Contributor Access Form** (`/api/contribute`): vetted collaborator onboarding for the invite-only private repository
 - **~$15,000 USDT Training & Compute Fundraiser** with budget breakdown & interactive progress bar
 - **Multi-Chain Crypto Donation Panel** supporting BTC, SOL, ETH, BNB Chain (BEP20), Tron (TRC20 / TRX), and USDT / USDC
 - **Top 10 Donors Hall of Fame** with rank badges, USDT totals, chains, notes, and social links
@@ -15,7 +15,7 @@ Vercel-ready project website featuring:
 Live coin/stock/gold analysis, futures alerts, and Wealth AI run **exclusively inside our Paid Telegram Bot** (not on the website). Visitors use **[https://marketgpt.in](https://marketgpt.in)** to:
 - Launch the **Telegram Bot** with a **3-Day Free Trial** before subscribing
 - **Donate / Sponsor** toward the `$15,000 USDT` AI training fund & Top 10 Donors leaderboard
-- **Apply to Contribute Code** to the private repository (`financial-analysis07/market-analyser`)
+- **Apply to Contribute Code** to our invite-only private repository (repo details shared only upon approval)
 - **Contact the Owner** (`/api/contribute` `kind: "contact"`) for trial help or manual **owner-approved free VIP bot access** for heavy contributors / top sponsors
 
 ---
@@ -28,7 +28,7 @@ Edit `website/data/site-config.js`:
 3. Replace every `YOUR_*_ADDRESS` inside `wallets` with your actual deposit addresses (`TRC20`, `BEP20`, `SOL`, `BTC`, `ERC20`).
 4. Update `fundraising.raisedUsd` (or set `autoFromDonors: true` to sum `topDonors`) toward `goalUsd: 15000`.
 5. Update `topDonors` (ranks `#1`–`#10`) with verified donor names, amounts, and social URLs (`x`, `github`, `telegram`, `website`).
-6. Update `project.contactEmail`.
+6. Keep `project.contactEmail` empty (`""`) so your private email stays hidden (all Contact & Contributor forms relay cleanly through `/api/contribute` via Telegram/webhook).
 
 ---
 

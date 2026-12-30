@@ -8,7 +8,6 @@ window.SITE_CONFIG = {
   project: {
     name: "Crypto Scanner AI",
     tagline: "Hardware-Adaptive Multi-Asset Quant, FinRL GPU Engine, Portfolio & Wealth AI",
-    githubRepoSlug: "financial-analysis07/market-analyser",
     publicInfoRepoSlug: "financial-analysis07/market-gpt",
     publicInfoRepoUrl: "https://github.com/financial-analysis07/market-gpt",
     websiteUrl: "https://marketgpt.in", // Update domain anytime here
@@ -16,7 +15,7 @@ window.SITE_CONFIG = {
     trialDays: 3, // Paid Telegram Bot free trial duration
     telegramBotUrl: "https://t.me/", // Add your public bot link, e.g. https://t.me/YourMarketGPTBot
     telegramChannelUrl: "https://t.me/+06RObVwX6rRiYjg1", // Public alerts channel invite link
-    contactEmail: "prabinkushwaha47@gmail.com",  // Support & contributor approval contact email
+    contactEmail: "",  // Leave blank to keep owner email private (forms relay securely via /api/contribute)
   },
 
   fundraising: {

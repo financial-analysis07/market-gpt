@@ -68,12 +68,10 @@
     });
   }
 
-  // Project Badges
-  if (project.githubRepoSlug) {
+  // Project Badges (keep private repo name hidden; show only public market-gpt repo)
+  if (project.publicInfoRepoSlug) {
     const heroRepo = el("heroRepoLabel");
-    const contribRepo = el("contribRepoSlug");
-    if (heroRepo) heroRepo.textContent = `${project.githubRepoSlug} • PRIVATE`;
-    if (contribRepo) contribRepo.textContent = project.githubRepoSlug;
+    if (heroRepo) heroRepo.textContent = `${project.publicInfoRepoSlug} • QUANT SHOWCASE`;
   }
   const pubUrl = safeUrl(project.publicInfoRepoUrl);
   if (pubUrl) {
@@ -91,9 +89,6 @@
   const hostDomain = siteUrl.replace(/^https?:\/\//i, "").replace(/\/.*$/, "") || "marketgpt.in";
   if (el("contactWebsiteDomain")) el("contactWebsiteDomain").textContent = hostDomain;
   if (el("footerDomainLabel")) el("footerDomainLabel").textContent = hostDomain;
-  if (el("contactOwnerEmail") && project.contactEmail && !project.contactEmail.endsWith("@example.com")) {
-    el("contactOwnerEmail").textContent = project.contactEmail;
-  }
 
   const botUrl = safeUrl(project.telegramBotUrl);
   const botReady = botUrl && botUrl !== "https://t.me/";
@@ -594,13 +589,18 @@
         if (resultMsg) {
           resultMsg.textContent = deliveredDirect
             ? `Thanks ${payload.name}! Your request (${payload.topic}) was delivered to support.`
-            : `Message validated! Copy or email it directly if Telegram relay env variables are not configured yet.`;
+            : `Message validated! Copy the summary below or reach out via our official Telegram Bot.`;
         }
         if (mailtoBtn) {
-          const toEmail = project.contactEmail && project.contactEmail !== "maintainer@example.com" ? project.contactEmail : "";
-          const subj = encodeURIComponent(`${hostDomain} Inquiry: ${payload.topic}`);
-          const body = encodeURIComponent(lastContactSummary);
-          mailtoBtn.href = `mailto:${encodeURIComponent(toEmail)}?subject=${subj}&body=${body}`;
+          const toEmail = project.contactEmail && !project.contactEmail.endsWith("@example.com") ? project.contactEmail : "";
+          if (toEmail) {
+            const subj = encodeURIComponent(`${hostDomain} Inquiry: ${payload.topic}`);
+            const body = encodeURIComponent(lastContactSummary);
+            mailtoBtn.href = `mailto:${encodeURIComponent(toEmail)}?subject=${subj}&body=${body}`;
+            mailtoBtn.classList.remove("hidden");
+          } else {
+            mailtoBtn.classList.add("hidden");
+          }
         }
         if (resultPanel) resultPanel.classList.remove("hidden");
         contactForm.reset();
