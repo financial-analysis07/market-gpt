@@ -12,11 +12,12 @@ Vercel-ready project website featuring:
 ---
 
 ### Website Purpose & Telegram Bot Access
-Live coin/stock/gold analysis, futures alerts, and Wealth AI run **exclusively inside our Paid Telegram Bot** (not on the website). Visitors use **[https://marketgpt.in](https://marketgpt.in)** to:
-- Launch the **Telegram Bot** with a **3-Day Free Trial** before subscribing
+Live coin/stock/gold analysis, futures alerts, and Wealth AI run **exclusively inside our Paid Telegram Bot** (not on the website and not via public API keys). Visitors use **[https://marketgpt.in](https://marketgpt.in)** to:
+- Launch the **Telegram Bot** for the **3-Day Free Trial**, redeem limited-time **Promo Codes** (`/redeem CODE`), or subscribe
+- Connect a **Cluster Device** (`python client/market_gpt_client.py join`) via the **1 Fixed Cluster-Only API**
 - **Donate / Sponsor** toward the `$15,000 USDT` AI training fund & Top 10 Donors leaderboard
 - **Apply to Contribute Code** to our invite-only private repository (repo details shared only upon approval)
-- **Contact the Owner** (`/api/contribute` `kind: "contact"`) for trial help or manual **owner-approved free VIP bot access** for heavy contributors / top sponsors
+- **Contact the Owner** (`/api/contribute` `kind: "contact"`) for trial/promo help or manual **owner-approved free VIP bot access** for heavy contributors / top sponsors
 
 ---
 
@@ -40,7 +41,7 @@ Edit `website/data/site-config.js`:
    - `CONTRIB_TELEGRAM_BOT_TOKEN` — bot token to notify you when someone applies or submits a donor TXID
    - `CONTRIB_TELEGRAM_CHAT_ID` — your private numeric Telegram chat ID
    - *(Optional)* `CONTRIB_WEBHOOK_URL` — Discord / Slack webhook fallback
-- *(Optional)* `/api/market` stays locked (`403`) to anonymous website visitors so coin analysis & futures remain exclusive to the Paid Telegram Bot; approved private cluster partners can still authenticate via `MARKET_GPT_SERVER_URL` & `MARKET_GPT_API_KEY`.
+- *(Fixed 1-Endpoint Cluster-Only API — VPS Now → 128 GB+ RAM Later)* Set `MARKET_GPT_SERVER_URL` & `MARKET_GPT_API_KEY` in Vercel Environment Variables so anyone can query `/api/market?action=cluster` / `?action=health` or join their 128 GB RAM / GPU / PC node via `python client/market_gpt_client.py join` (`cluster_join` / `cluster_heartbeat`) using one permanent URL (`https://marketgpt.in/api/market`). Coin analysis (`analyze` / `top` / `breadth`) is permanently blocked (`403`) on the public API because coin analysis runs exclusively in the Paid Telegram Bot.
 
 ---
 

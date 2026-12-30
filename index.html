@@ -33,6 +33,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#architecture">Architecture</a>
         <a href="#telegram-bot">Telegram Bot (3-Day Trial)</a>
+        <a href="#public-cluster">Cluster Guide</a>
         <a href="#donate">Donate ($15K Goal)</a>
         <a href="#top-donors">Top 10 Donors</a>
         <a href="#contact">Contact</a>
@@ -214,25 +215,26 @@
     <!-- PAID TELEGRAM BOT (3-DAY FREE TRIAL) & CONTRIBUTOR APPROVAL -->
     <section id="telegram-bot" class="section container">
       <div class="section-head">
-        <span class="section-kicker">PAID TELEGRAM BOT • 3-DAY FREE TRIAL</span>
-        <h2>Use the <span class="gradient-text">Telegram Bot</span> (Not Run on Website)</h2>
+        <span class="section-kicker">PAID TELEGRAM BOT • 3-DAY FREE TRIAL &amp; PROMO CODES</span>
+        <h2>Use the <span class="gradient-text">Telegram Bot</span> (No Website Analysis)</h2>
         <p>
-          Coin/gold/stock analysis, live signals, and futures features are <strong>paid</strong> and run <strong>exclusively inside our Telegram Bot</strong> — not on this website.
-          Start with a <strong>3-Day Free Trial</strong> on Telegram, or contribute heavily via GitHub/donations to qualify for <strong>owner-approved free access</strong>.
+          Coin/gold/stock analysis, live signals, and futures features run <strong>exclusively inside our Paid Telegram Bot</strong> — no API keys or browser coin analysis needed.
+          Start with a <strong>3-Day Free Trial</strong>, redeem a limited-time <strong>Promo Code</strong> (<code>/redeem CODE</code>), or contribute heavily via GitHub/compute/donations for <strong>owner-approved free access</strong>.
         </p>
       </div>
 
       <div class="live-api-grid">
         <div class="glass-card live-console-card">
           <div class="live-console-head">
-            <h3>🤖 Official Telegram Bot — 3-Day Free Trial</h3>
-            <span class="live-conf-pill mono">3 Days Free Test</span>
+            <h3>🤖 Official Telegram Bot — 3-Day Free Trial &amp; Promos</h3>
+            <span class="live-conf-pill mono">Trial + /redeem</span>
           </div>
 
           <ul class="check-list" style="margin-top:0.5rem;">
             <li><span>🧪</span><div><strong>3-Day Free Trial:</strong> Test coin, Gold/Silver (<code>XAU</code>/<code>XAG</code>), and US Stock analysis + DM signals free for 3 days inside Telegram.</div></li>
-            <li><span>🔒</span><div><strong>Website is Contribute &amp; Info Only:</strong> No coin scanning, futures execution, or live bot commands can be run directly on this website.</div></li>
-            <li><span>💳</span><div><strong>Paid Full Access:</strong> After your 3-day test expires, continued full signals, futures alerts &amp; custom scans require an active Telegram subscription.</div></li>
+            <li><span>🎟️</span><div><strong>Limited-Time Promo Codes:</strong> Received a gift/promo code? Enter <code>/redeem &lt;CODE&gt;</code> inside the Telegram Bot to unlock limited-time VIP access.</div></li>
+            <li><span>🔒</span><div><strong>No Website / API Coin Analysis:</strong> Coin analysis runs strictly inside Telegram — website &amp; public API endpoints are <strong>Cluster &amp; Contribution Only</strong>.</div></li>
+            <li><span>💳</span><div><strong>Paid Subscriptions:</strong> After trial or promo expiry, continue full VIP signals &amp; futures alerts directly inside Telegram.</div></li>
           </ul>
 
           <div class="contact-bot-actions">
@@ -257,6 +259,82 @@
             <a href="#contribute" class="btn btn-secondary btn-sm">🤝 Apply to Contribute</a>
             <a href="#contact" class="btn btn-ghost btn-sm">✉️ Request Contributor Approval</a>
           </div>
+        </div>
+      </div>
+
+      <!-- PUBLIC MAIN VPS CLUSTER API & COMPLETE GUIDE (ZERO SOURCE EXPOSURE) -->
+      <div class="glass-card cluster-card" id="public-cluster">
+        <div class="live-console-head">
+          <div>
+            <span class="section-kicker">1 FIXED PUBLIC CLUSTER API • ZERO SOURCE CODE</span>
+            <h3>🌐 What Is a Cluster Device &amp; How to Join</h3>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCheckCluster">Check Live VPS Cluster</button>
+        </div>
+
+        <p class="muted small">
+          <strong>What is a Cluster Device?</strong> A <strong>Cluster Device</strong> is your Windows/Linux/macOS PC, laptop, cloud VM, or <strong>128 GB+ RAM / GPU server</strong> connected to our <strong>1 permanent Public Cluster Endpoint</strong> (<code class="cluster-domain-code">https://marketgpt.in/api/market?action=cluster</code>). Together, helper devices pool RAM, CPU cores, and GPU VRAM around our always-on <strong>Main Device</strong> (VPS for now, upgrading to a <strong>128 GB+ RAM GPU Main Server</strong> later — zero URL changes ever needed on helper devices).
+        </p>
+
+        <div class="cluster-explain-grid">
+          <div class="cluster-explain-item">
+            <strong>⚡ 1 Permanent Endpoint</strong>
+            <span class="muted small">All cluster nodes always talk only to <code class="cluster-domain-code">https://marketgpt.in/api/market</code> — even when the Main Device switches from VPS to 128 GB+ RAM.</span>
+          </div>
+          <div class="cluster-explain-item">
+            <strong>🔒 Zero Source Code Shared</strong>
+            <span class="muted small">Helper machines download only <code>market_gpt_client.py</code> (~250 lines stdlib). Private strategies, weights, and bot tokens stay strictly on the Main Device.</span>
+          </div>
+          <div class="cluster-explain-item">
+            <strong>🖥️ Any Hardware Supported</strong>
+            <span class="muted small">Works from basic 4 GB–16 GB PCs up to 128 GB+ RAM / NVIDIA CUDA GPU workstations (auto-detects RAM, CPU cores, and VRAM).</span>
+          </div>
+          <div class="cluster-explain-item">
+            <strong>🏆 Earn Contributor VIP Access</strong>
+            <span class="muted small">High-RAM / GPU helpers who connect reliable compute can apply via <a href="#contact"><strong>Contact</strong></a> for owner-approved Free VIP Telegram Bot access.</span>
+          </div>
+        </div>
+
+        <div class="cluster-guide-steps">
+          <div class="guide-step">
+            <span class="guide-step-num mono">01</span>
+            <h4>Clone Public Repo (No <code>pip install</code>)</h4>
+            <p class="muted small">Requires only Python 3.8+ (Windows, Linux, macOS, or Termux) and Git. Zero third-party Python packages needed.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-num mono">02</span>
+            <h4>Run <code>join</code> to Register Hardware</h4>
+            <p class="muted small">Run <code>python client/market_gpt_client.py join</code> (optional <code>--name my-128gb-box</code>). Auto-reads RAM, CPU &amp; GPU VRAM and sends a 45s heartbeat.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-num mono">03</span>
+            <h4>Monitor Pool Status Anytime</h4>
+            <p class="muted small">Use <code>cluster</code>, <code>health</code>, or <code>watch</code> (or click <strong>Check Live VPS Cluster</strong> above) to verify your node in the online pool.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-num mono">04</span>
+            <h4>Upgrade / GPU Partner Perks</h4>
+            <p class="muted small">Running 64 GB–128 GB+ RAM or CUDA GPU? Submit your <code>node_id</code> + Telegram <code>@handle</code> in <a href="#contact"><strong>Contact</strong></a> for owner review &amp; VIP perks.</p>
+          </div>
+        </div>
+
+        <pre class="cli-code-box mono"># Step 1: Download the zero-secret thin client (no private source code)
+git clone https://github.com/financial-analysis07/market-gpt.git
+cd market-gpt
+
+# Step 2: Join your machine as a Cluster Device (auto-detects RAM/CPU/GPU + 45s heartbeat)
+python client/market_gpt_client.py join
+python client/market_gpt_client.py join --name my-128gb-node    # optional custom node alias
+python client/market_gpt_client.py join --once                  # single test check &amp; exit
+
+# Step 3: Monitor the Cluster Pool or query the 1 Fixed Public API directly
+python client/market_gpt_client.py cluster
+python client/market_gpt_client.py health
+python client/market_gpt_client.py watch
+curl "https://marketgpt.in/api/market?action=cluster"</pre>
+
+        <div id="clusterOutput" class="live-api-output">
+          <p class="muted small" style="margin:0;">Click <strong>Check Live VPS Cluster</strong> to query the always-on Main Device status (<code>/api/market?action=cluster</code>) and live connected Cluster Helpers.</p>
         </div>
       </div>
 
@@ -590,10 +668,11 @@
               <span>Inquiry Topic *</span>
               <select name="topic" required>
                 <option value="Heavy Contributor Free Bot Access Approval">Heavy Contributor Free Bot Access Approval</option>
+                <option value="Promo Code / Limited-Time Bot Access">Promo Code / Limited-Time Bot Access</option>
                 <option value="3-Day Free Trial Support">3-Day Free Trial Support</option>
                 <option value="Paid Telegram Bot / Subscription">Paid Telegram Bot / Subscription</option>
                 <option value="Donate / Sponsor Training ($15K Goal)">Donate / Sponsor Training ($15K Goal)</option>
-                <option value="Private Repo / General Support">Private Repo / General Support</option>
+                <option value="Cluster Device / General Support">Cluster Device / General Support</option>
               </select>
             </label>
           </div>

@@ -635,6 +635,78 @@
     });
   }
 
+  // Public Main VPS Cluster Endpoint Check (cluster telemetry only — no coin analysis on website)
+  const btnCheckCluster = el("btnCheckCluster");
+  const clusterOutput = el("clusterOutput");
+  document.querySelectorAll(".cli-code-box, .cluster-domain-code").forEach((node) => {
+    node.textContent = node.textContent.replace(/marketgpt\.in/g, hostDomain);
+  });
+
+  function clearNode(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function appendStat(parent, label, value) {
+    const row = document.createElement("div");
+    row.className = "live-stat-item";
+    const lbl = document.createElement("span");
+    lbl.className = "muted small";
+    lbl.textContent = label;
+    const val = document.createElement("strong");
+    val.className = "mono";
+    val.textContent = value;
+    row.append(lbl, val);
+    parent.appendChild(row);
+  }
+
+  if (btnCheckCluster && clusterOutput) {
+    btnCheckCluster.addEventListener("click", async () => {
+      clearNode(clusterOutput);
+      const loading = document.createElement("p");
+      loading.className = "muted small";
+      loading.style.margin = "0";
+      loading.textContent = "Querying always-on Main VPS cluster...";
+      clusterOutput.appendChild(loading);
+      btnCheckCluster.disabled = true;
+      try {
+        const resp = await fetch("/api/market?action=cluster", { headers: { Accept: "application/json" } });
+        const data = await parseJsonSafe(resp);
+        clearNode(clusterOutput);
+        if (data && data.configured === false) {
+          const msg = document.createElement("p");
+          msg.className = "muted small";
+          msg.style.margin = "0";
+          msg.textContent = data.message || "Main VPS Cluster gateway is not linked in Vercel yet.";
+          clusterOutput.appendChild(msg);
+          return;
+        }
+        if (!resp.ok || !data || !data.ok || !data.cluster) {
+          throw new Error((data && data.error) || `Cluster check failed (${resp.status})`);
+        }
+        const c = data.cluster;
+        const card = document.createElement("div");
+        card.className = "live-setup-card";
+        const grid = document.createElement("div");
+        grid.className = "live-stat-grid";
+        appendStat(grid, "Main Device Tier", String(c.tier_label || c.tier || "VPS Quant Node"));
+        appendStat(grid, "Main RAM / Scans", `${c.main_ram_gb ? `${c.main_ram_gb} GB` : "VPS"} | ${c.scan_count ?? 0} scans`);
+        appendStat(grid, "Cluster Helpers Online", `${c.workers_online ?? 0} node(s) (${c.total_worker_ram_gb ?? 0} GB RAM / ${c.total_worker_vram_gb ?? 0} GB VRAM)`);
+        appendStat(grid, "Shard & Venues", `Shard ${(c.shard_index ?? 0) + 1}/${c.shard_total ?? 1} • ${Array.isArray(c.venues) ? c.venues.join(", ") : "binance, bybit, okx"}`);
+        card.appendChild(grid);
+        clusterOutput.appendChild(card);
+      } catch (err) {
+        clearNode(clusterOutput);
+        const errP = document.createElement("p");
+        errP.className = "form-status err";
+        errP.style.margin = "0";
+        errP.textContent = err.message || "Unable to reach cluster endpoint.";
+        clusterOutput.appendChild(errP);
+      } finally {
+        btnCheckCluster.disabled = false;
+      }
+    });
+  }
+
   // General Contact / Support / Contributor Approval Form (Live bot & futures run strictly in Telegram Bot)
   const contactForm = el("contactForm");
   let lastContactSummary = "";
@@ -704,7 +776,7 @@
 
   // Scroll Reveal Animations (staggered, non-blocking, safe fallback)
   const revealNodes = document.querySelectorAll(
-    ".section-head, .feature-card, .live-console-card, .thin-client-card, .guide-card, .goal-panel, .wallet-panel, .donors-card, .contribute-info, .contrib-form"
+    ".section-head, .feature-card, .live-console-card, .thin-client-card, .cluster-card, .guide-card, .goal-panel, .wallet-panel, .donors-card, .contribute-info, .contrib-form"
   );
   if (!prefersReducedMotion && "IntersectionObserver" in window && revealNodes.length > 0) {
     revealNodes.forEach((node, idx) => {

@@ -1110,8 +1110,48 @@ input:focus, select:focus, textarea:focus {
 }
 
 .live-console-card,
-.thin-client-card {
+.thin-client-card,
+.cluster-card {
   padding: 1.5rem;
+}
+
+.cluster-card {
+  margin-top: 1.5rem;
+}
+
+.cluster-explain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.cluster-explain-item {
+  padding: 0.85rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cluster-explain-item strong {
+  font-size: 0.9rem;
+}
+
+.cluster-guide-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 0.25rem;
+}
+
+@media (max-width: 960px) {
+  .cluster-explain-grid,
+  .cluster-guide-steps {
+    grid-template-columns: 1fr;
+  }
 }
 
 .live-console-head {
