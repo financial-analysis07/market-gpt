@@ -32,10 +32,11 @@
 
       <nav class="nav-links" id="navLinks">
         <a href="#architecture">Architecture</a>
-        <a href="#live-api">Use Live Engine</a>
+        <a href="#telegram-bot">Telegram Bot (3-Day Trial)</a>
         <a href="#donate">Donate ($15K Goal)</a>
         <a href="#top-donors">Top 10 Donors</a>
-        <a href="#contribute" class="nav-cta">Request GitHub Access</a>
+        <a href="#contact">Contact</a>
+        <a href="#contribute" class="nav-cta">Contribute Code</a>
       </nav>
     </div>
   </header>
@@ -61,9 +62,11 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#live-api" class="btn btn-primary">⚡ Use Live Engine</a>
-          <a href="#donate" class="btn btn-secondary">💎 Donate Crypto ($15K Goal)</a>
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="heroTelegramBotBtn">🤖 Telegram Bot (3-Day Free Trial)</a>
+          <a href="#donate" class="btn btn-secondary">💎 Donate / Sponsor ($15K Goal)</a>
           <a href="#contribute" class="btn btn-secondary">🤝 Contribute via GitHub</a>
+          <a href="https://t.me/+06RObVwX6rRiYjg1" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="heroTelegramChannelBtn">📡 Signals Channel</a>
+          <a href="#contact" class="btn btn-ghost">✉️ Contact &amp; Free Approval</a>
           <a href="https://github.com/financial-analysis07/market-gpt" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="heroPublicInfoBtn">🌐 Public Info Repo</a>
         </div>
 
@@ -208,105 +211,85 @@
       </div>
     </section>
 
-    <!-- LIVE ENGINE & ZERO-SOURCE THIN CLIENT -->
-    <section id="live-api" class="section container">
+    <!-- PAID TELEGRAM BOT (3-DAY FREE TRIAL) & CONTRIBUTOR APPROVAL -->
+    <section id="telegram-bot" class="section container">
       <div class="section-head">
-        <span class="section-kicker">PUBLIC READ-ONLY ACCESS • ZERO SOURCE EXPOSURE</span>
-        <h2>Use the <span class="gradient-text">Live Quant Engine</span> Directly</h2>
+        <span class="section-kicker">PAID TELEGRAM BOT • 3-DAY FREE TRIAL</span>
+        <h2>Use the <span class="gradient-text">Telegram Bot</span> (Not Run on Website)</h2>
         <p>
-          All FinRL models, tri-venue orderflow checks, and trading logic stay strictly locked on our private server.
-          Run live analysis right here in your browser or use the zero-secret CLI client from <code>financial-analysis07/market-gpt</code>.
+          Coin/gold/stock analysis, live signals, and futures features are <strong>paid</strong> and run <strong>exclusively inside our Telegram Bot</strong> — not on this website.
+          Start with a <strong>3-Day Free Trial</strong> on Telegram, or contribute heavily via GitHub/donations to qualify for <strong>owner-approved free access</strong>.
         </p>
       </div>
 
       <div class="live-api-grid">
         <div class="glass-card live-console-card">
           <div class="live-console-head">
-            <h3>🔍 Web Quant Terminal (marketgpt.in)</h3>
-            <div class="live-quick-btns">
-              <button type="button" class="btn btn-outline btn-sm" id="btnLoadTopSetups">Top Setups</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnLoadBreadth">Market Breadth</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnLoadCluster">VPS Cluster</button>
-            </div>
+            <h3>🤖 Official Telegram Bot — 3-Day Free Trial</h3>
+            <span class="live-conf-pill mono">3 Days Free Test</span>
           </div>
 
-          <form id="liveAnalyzeForm" class="live-analyze-form">
-            <input
-              type="text"
-              id="liveSymbolInput"
-              value="BTC/USDT"
-              maxlength="24"
-              placeholder="BTC/USDT, ETH/USDT, XAU/USD, AAPL/USD..."
-              aria-label="Market symbol to analyze"
-            />
-            <button type="submit" class="btn btn-primary" id="btnAnalyzeSymbol">Analyze</button>
-          </form>
+          <ul class="check-list" style="margin-top:0.5rem;">
+            <li><span>🧪</span><div><strong>3-Day Free Trial:</strong> Test coin, Gold/Silver (<code>XAU</code>/<code>XAG</code>), and US Stock analysis + DM signals free for 3 days inside Telegram.</div></li>
+            <li><span>🔒</span><div><strong>Website is Contribute &amp; Info Only:</strong> No coin scanning, futures execution, or live bot commands can be run directly on this website.</div></li>
+            <li><span>💳</span><div><strong>Paid Full Access:</strong> After your 3-day test expires, continued full signals, futures alerts &amp; custom scans require an active Telegram subscription.</div></li>
+          </ul>
 
-          <div class="quick-chip-row" aria-label="Popular symbols">
-            <button type="button" class="sym-chip" data-sym="BTC/USDT">BTC/USDT</button>
-            <button type="button" class="sym-chip" data-sym="ETH/USDT">ETH/USDT</button>
-            <button type="button" class="sym-chip" data-sym="SOL/USDT">SOL/USDT</button>
-            <button type="button" class="sym-chip" data-sym="XAU/USD">XAU/USD (Gold)</button>
-            <button type="button" class="sym-chip" data-sym="AAPL/USD">AAPL/USD</button>
-          </div>
-
-          <div id="liveApiOutput" class="live-api-output">
-            <p class="muted small" style="margin:0;">Click <strong>Analyze</strong>, <strong>Top Setups</strong>, or <strong>Market Breadth</strong> to query the private quant server via <code>/api/market</code>.</p>
+          <div class="contact-bot-actions">
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="inlineTelegramBotLink">🤖 Launch Telegram Bot (3-Day Free Trial)</a>
+            <a href="https://t.me/+06RObVwX6rRiYjg1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="inlineTelegramChannelLink">📡 Join Signals Channel</a>
           </div>
         </div>
 
         <div class="glass-card thin-client-card">
-          <h3>💻 Run on Your PC / Cluster Client (Zero Source Code)</h3>
+          <h3>🏆 Free Access for Heavy Contributors &amp; Sponsors</h3>
           <p class="muted small">
-            Public users only download the thin client (<code>client/market_gpt_client.py</code>) — it connects automatically to <strong>https://marketgpt.in/api/market</strong> (backed by our VPS primary server), with zero source code, weights, or keys exposed.
+            Build with us or sponsor AI training compute to unlock manual owner-approved VIP access on the paid Telegram Bot.
           </p>
-          <pre class="cli-code-box mono">git clone https://github.com/financial-analysis07/market-gpt.git
-cd market-gpt
 
-# Zero-config interactive terminal (connects via marketgpt.in):
-python client/market_gpt_client.py
+          <ul class="check-list" style="margin-top:0.75rem;">
+            <li><span>🧑‍💻</span><div><strong>Heavy GitHub Contributors:</strong> Submit impactful PRs, bug fixes, or ML/quant optimizations to private repo <code>financial-analysis07/market-analyser</code>.</div></li>
+            <li><span>💎</span><div><strong>Major Training Fund Donors:</strong> Top supporters funding our <code>$15,000 USDT</code> GPU training goal can claim Leaderboard recognition + VIP consideration.</div></li>
+            <li><span>✅</span><div><strong>Manual Owner Approval:</strong> Free VIP bot access is granted selectively by the project owner — request review via the <a href="#contact"><strong>Contact Form</strong></a> with your Telegram handle &amp; GitHub/TXID.</div></li>
+          </ul>
 
-# Cluster status &amp; live streaming VPS feed:
-python client/market_gpt_client.py cluster
-python client/market_gpt_client.py watch
-python client/market_gpt_client.py analyze BTC/USDT</pre>
-          <div class="thin-client-notes">
-            <span>🖥️ <strong>VPS Primary + Public Cluster:</strong> Node #1 runs privately on VPS with <code>PUBLIC_API_ENABLED=true</code>; Vercel at <strong>marketgpt.in</strong> proxies public clients safely without exposing VPS IP or source code.</span>
-            <span>🤖 <strong>Zero-Install Option:</strong> Message the official Telegram Bot or run queries directly in the Web Quant Terminal on the left.</span>
+          <div class="contact-bot-actions">
+            <a href="#contribute" class="btn btn-secondary btn-sm">🤝 Apply to Contribute</a>
+            <a href="#contact" class="btn btn-ghost btn-sm">✉️ Request Contributor Approval</a>
           </div>
         </div>
       </div>
 
-      <!-- STEP-BY-STEP HOW TO USE MARKET-GPT GUIDE -->
+      <!-- HOW ACCESS WORKS STEP-BY-STEP -->
       <div class="glass-card guide-card">
         <div class="guide-head">
-          <span class="section-kicker">BEGINNER &amp; TRADER GUIDE</span>
-          <h3>How to Use Market-GPT Step-by-Step</h3>
-          <p class="muted small">Everything you need to analyze Crypto, Gold/Silver, and US Stocks in under 60 seconds — with zero source code exposure.</p>
+          <span class="section-kicker">HOW ACCESS WORKS</span>
+          <h3>From 3-Day Free Trial to Full Bot Access</h3>
+          <p class="muted small">Clear separation: use the paid bot in Telegram, and use this website to contribute, donate, or contact the owner.</p>
         </div>
 
         <div class="guide-steps-grid">
           <div class="guide-step">
             <span class="guide-step-num mono">01</span>
-            <h4>Pick How You Want to Access</h4>
+            <h4>Open the Telegram Bot (3-Day Free Trial)</h4>
             <p class="muted small">
-              Use the <strong>Web Quant Terminal</strong> above right in your browser, message our <strong>Telegram Bot</strong> for real-time DMs &amp; portfolio scans, or run the <strong>zero-dependency PC client</strong> (<code>client/market_gpt_client.py</code>) locally with your access key.
+              Tap <strong>Launch Telegram Bot</strong> above, accept terms in DM, and receive your <strong>3-Day Free Trial</strong> to test coin, stock, and gold/silver scans privately.
             </p>
           </div>
 
           <div class="guide-step">
             <span class="guide-step-num mono">02</span>
-            <h4>Analyze Any Market or View Top Setups</h4>
+            <h4>Upgrade or Contribute Heavily</h4>
             <p class="muted small">
-              Type any Crypto pair (<code>BTC/USDT</code>, <code>SOL/USDT</code>), Spot Metal (<code>XAU/USD</code> Gold, <code>XAG/USD</code> Silver), or Stock/ETF (<code>AAPL/USD</code>, <code>TSLA/USD</code>, <code>NVDA/USD</code>, <code>SPY/USD</code>). Click <strong>Top Setups</strong> for ranked opportunities or <strong>Market Breadth</strong> for overall trend health.
+              After the 3-day test, unlock full signals &amp; futures plans via Telegram — or become a <strong>heavy GitHub contributor / top sponsor</strong> and ask the owner for free approval.
             </p>
           </div>
 
           <div class="guide-step">
             <span class="guide-step-num mono">03</span>
-            <h4>Read the Output &amp; Trade Plan Safely</h4>
+            <h4>Get Approved via Contact Form</h4>
             <p class="muted small">
-              Look for <strong>Grade A+ / A</strong> setups with high <strong>Confidence (&ge;75–80%)</strong>. Check <strong>Entry Zone</strong> (limit zone instead of chasing green candles), strict <strong>Stop Loss (SL)</strong>, <strong>TP1 / TP2 / TP3</strong> targets, and <strong>R:R</strong> (&ge;1.25). Optional auto-trade stays <strong>OFF by default</strong> unless you enable it inside Telegram.
+              Already contributed code or donated? Send your Telegram <code>@handle</code>, GitHub username, or TXID through the <strong>Contact Form</strong> below so we can review and approve access.
             </p>
           </div>
         </div>
@@ -556,18 +539,101 @@ python client/market_gpt_client.py analyze BTC/USDT</pre>
         </form>
       </div>
     </section>
+
+    <!-- CONTACT, TRIAL SUPPORT & CONTRIBUTOR FREE ACCESS APPROVAL -->
+    <section id="contact" class="section container">
+      <div class="section-head">
+        <span class="section-kicker">CONTACT OWNER • TRIAL &amp; APPROVAL</span>
+        <h2>Contact Us &amp; Request Contributor Free Access</h2>
+        <p class="section-sub">
+          Questions about the paid Telegram Bot or <strong>3-Day Free Trial</strong> on <strong id="contactWebsiteDomain">marketgpt.in</strong>? Made heavy GitHub contributions or top donations and want manual free VIP approval? Message us below.
+        </p>
+      </div>
+
+      <div class="contribute-grid">
+        <div class="contribute-info">
+          <h3>Official Telegram &amp; Support</h3>
+          <ul class="check-list">
+            <li><span>🧪</span><div><strong>3-Day Free Trial:</strong> Test coin analysis, Gold/Silver, Stocks &amp; signals inside the Telegram Bot before purchasing.</div></li>
+            <li><span>💎</span><div><strong>Paid Bot Features:</strong> Live coin analysis, futures alerts, and wealth AI run inside the Paid Telegram Bot (not on the website).</div></li>
+            <li><span>🏆</span><div><strong>Heavy Contributor Approval:</strong> Top code contributors &amp; sponsors can request manual owner-approved free VIP bot access.</div></li>
+            <li><span>📡</span><div><strong>Official Channel:</strong> Stay updated on system releases, fundraising progress, and cluster milestones.</div></li>
+          </ul>
+          <div class="contact-bot-actions">
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="contactTelegramBotBtn">🤖 Start 3-Day Free Trial (Telegram Bot)</a>
+            <a href="https://t.me/+06RObVwX6rRiYjg1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="contactTelegramChannelBtn">📡 Join Signals Channel</a>
+          </div>
+          <div class="repo-badge-box mono" style="margin-top:0.85rem">
+            <span>Direct Contact:</span>
+            <strong id="contactOwnerEmail">prabinkushwaha47@gmail.com</strong>
+          </div>
+        </div>
+
+        <form class="glass-card contrib-form" id="contactForm" novalidate>
+          <div class="form-row-2">
+            <label>
+              <span>Your Name *</span>
+              <input type="text" name="name" required maxlength="80" placeholder="Jane Doe" />
+            </label>
+            <label>
+              <span>Email Address *</span>
+              <input type="email" name="email" required maxlength="120" placeholder="you@example.com" />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label>
+              <span>Telegram Handle (Recommended for Bot Access)</span>
+              <input type="text" name="telegram" maxlength="64" placeholder="@yourhandle" />
+            </label>
+            <label>
+              <span>Inquiry Topic *</span>
+              <select name="topic" required>
+                <option value="Heavy Contributor Free Bot Access Approval">Heavy Contributor Free Bot Access Approval</option>
+                <option value="3-Day Free Trial Support">3-Day Free Trial Support</option>
+                <option value="Paid Telegram Bot / Subscription">Paid Telegram Bot / Subscription</option>
+                <option value="Donate / Sponsor Training ($15K Goal)">Donate / Sponsor Training ($15K Goal)</option>
+                <option value="Private Repo / General Support">Private Repo / General Support</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            <span>Message *</span>
+            <textarea name="message" required rows="4" maxlength="1200" placeholder="Share your question, GitHub PRs / Donor TXID (if requesting owner-approved free contributor access), and your Telegram @handle..."></textarea>
+          </label>
+
+          <input type="text" name="website_hp" class="hp-field" tabindex="-1" autocomplete="off" />
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary" id="contactSubmitBtn">Send Contact Message</button>
+            <span class="form-status" id="contactStatus"></span>
+          </div>
+
+          <div class="result-panel hidden" id="contactResultPanel">
+            <p id="contactResultMsg"></p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="copyContactBtn">📋 Copy Message</button>
+              <a class="btn btn-ghost btn-sm" id="mailtoContactBtn" href="#">✉️ Email Directly</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Crypto Scanner AI</strong> — Private Quant Engine &amp; Portfolio AI
-        <p class="muted small">Analytics &amp; decision tooling only — not financial advice. Always verify chain/network before crypto donations.</p>
+        <strong>Crypto Scanner AI</strong> (<span id="footerDomainLabel">marketgpt.in</span>) — Private Quant Engine &amp; Portfolio AI
+        <p class="muted small">Analytics &amp; decision tooling only — not financial advice. Paid bot access &amp; 3-day free trial run exclusively on Telegram.</p>
       </div>
       <div class="footer-links">
         <a href="https://github.com/financial-analysis07/market-gpt" target="_blank" rel="noopener noreferrer" id="footerPublicInfoLink">Public Info Repo</a>
+        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" id="footerTelegramBotLink">Telegram Bot (3-Day Trial)</a>
         <a href="#donate">Training Fund ($15K)</a>
         <a href="#top-donors">Top 10 Donors</a>
+        <a href="#contact">Contact Form</a>
         <a href="#contribute">Contributor Form</a>
       </div>
     </div>

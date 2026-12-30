@@ -127,6 +127,40 @@ module.exports = async function handler(req, res) {
       note ? `• <b>Note:</b> <i>${escHtml(note)}</i>` : "",
       `⏰ <code>${escHtml(submittedAt)}</code>`,
     ].filter(Boolean).join("\n");
+  } else if (kind === "contact") {
+    const name = cleanStr(body.name, 80);
+    const email = cleanStr(body.email, 120);
+    const telegramHandle = cleanStr(body.telegram, 60);
+    const topic = cleanStr(body.topic, 80);
+    const message = cleanStr(body.message, 1000);
+
+    if (!name || !EMAIL_RE.test(email) || !topic || !message) {
+      return res.status(400).json({
+        ok: false,
+        error: "Please enter your Name, valid Email, Topic, and Message.",
+      });
+    }
+
+    structured = { kind, name, email, telegramHandle, topic, message, submittedAt };
+    plainSummary = [
+      `Market-GPT Website — Contact / Approval Request`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      telegramHandle ? `Telegram: ${telegramHandle}` : "",
+      `Topic: ${topic}`,
+      `Message: ${message}`,
+      `Submitted: ${submittedAt}`,
+    ].filter(Boolean).join("\n");
+
+    htmlMsg = [
+      `<b>📩 NEW WEBSITE CONTACT / APPROVAL REQUEST</b>`,
+      `• <b>Name:</b> ${escHtml(name)}`,
+      `• <b>Email:</b> <code>${escHtml(email)}</code>`,
+      telegramHandle ? `• <b>Telegram:</b> ${escHtml(telegramHandle)}` : "",
+      `• <b>Topic:</b> <b>${escHtml(topic)}</b>`,
+      `• <b>Message:</b> <i>${escHtml(message)}</i>`,
+      `⏰ <code>${escHtml(submittedAt)}</code>`,
+    ].filter(Boolean).join("\n");
   } else {
     const name = cleanStr(body.name, 80);
     const githubRaw = cleanStr(body.githubUsername, 60).replace(/^@/, "");

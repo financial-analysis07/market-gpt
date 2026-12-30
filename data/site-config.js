@@ -11,10 +11,12 @@ window.SITE_CONFIG = {
     githubRepoSlug: "financial-analysis07/market-analyser",
     publicInfoRepoSlug: "financial-analysis07/market-gpt",
     publicInfoRepoUrl: "https://github.com/financial-analysis07/market-gpt",
-    websiteUrl: "https://marketgpt.in",
+    websiteUrl: "https://marketgpt.in", // Update domain anytime here
     visibility: "Private Repository (Invite-Only)",
-    telegramChannelUrl: "https://t.me/", // Optional: add your public channel or bot invite link
-    contactEmail: "maintainer@example.com",  // Replace with your preferred review email
+    trialDays: 3, // Paid Telegram Bot free trial duration
+    telegramBotUrl: "https://t.me/", // Add your public bot link, e.g. https://t.me/YourMarketGPTBot
+    telegramChannelUrl: "https://t.me/+06RObVwX6rRiYjg1", // Public alerts channel invite link
+    contactEmail: "prabinkushwaha47@gmail.com",  // Support & contributor approval contact email
   },
 
   fundraising: {

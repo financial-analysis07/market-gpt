@@ -11,33 +11,24 @@ Vercel-ready project website featuring:
 
 ---
 
-### Quick Start for Users (Zero Config • Zero Source Code)
-All AI models, signal logic, and keys run privately on our VPS (`market-analyser`). Users simply visit **[https://marketgpt.in](https://marketgpt.in)** or clone this public client and run (zero `pip install` needed — connects to `https://marketgpt.in/api/market` automatically):
-
-```bash
-git clone https://github.com/financial-analysis07/market-gpt.git
-cd market-gpt
-
-# Zero-config interactive mode (connects to https://marketgpt.in):
-python client/market_gpt_client.py
-
-# Or single commands / live cluster stream:
-python client/market_gpt_client.py top
-python client/market_gpt_client.py breadth
-python client/market_gpt_client.py cluster
-python client/market_gpt_client.py watch
-python client/market_gpt_client.py analyze BTC/USDT
-```
+### Website Purpose & Telegram Bot Access
+Live coin/stock/gold analysis, futures alerts, and Wealth AI run **exclusively inside our Paid Telegram Bot** (not on the website). Visitors use **[https://marketgpt.in](https://marketgpt.in)** to:
+- Launch the **Telegram Bot** with a **3-Day Free Trial** before subscribing
+- **Donate / Sponsor** toward the `$15,000 USDT` AI training fund & Top 10 Donors leaderboard
+- **Apply to Contribute Code** to the private repository (`financial-analysis07/market-analyser`)
+- **Contact the Owner** (`/api/contribute` `kind: "contact"`) for trial help or manual **owner-approved free VIP bot access** for heavy contributors / top sponsors
 
 ---
 
-## 1. Before Deploying: Set Your Real Wallet Addresses & Top Donors
+## 1. Before Deploying: Domain, Telegram Bot & Donation Settings
 
 Edit `website/data/site-config.js`:
-1. Replace every `YOUR_*_ADDRESS` inside `wallets` with your actual deposit addresses (`TRC20`, `BEP20`, `SOL`, `BTC`, `ERC20`).
-2. Update `fundraising.raisedUsd` (or set `autoFromDonors: true` to sum `topDonors`) toward `goalUsd: 15000`.
-3. Update `topDonors` (ranks `#1`–`#10`) with verified donor names, amounts, and social URLs (`x`, `github`, `telegram`, `website`).
-4. Update `project.contactEmail`.
+1. Update `project.websiteUrl` (currently `"https://marketgpt.in"`) whenever you switch domains.
+2. Update `project.telegramBotUrl` (currently placeholder `"https://t.me/"`) to your official bot link (e.g. `"https://t.me/YourMarketGPTBot"`) and keep `project.telegramChannelUrl` pointing to your public/invite signals channel.
+3. Replace every `YOUR_*_ADDRESS` inside `wallets` with your actual deposit addresses (`TRC20`, `BEP20`, `SOL`, `BTC`, `ERC20`).
+4. Update `fundraising.raisedUsd` (or set `autoFromDonors: true` to sum `topDonors`) toward `goalUsd: 15000`.
+5. Update `topDonors` (ranks `#1`–`#10`) with verified donor names, amounts, and social URLs (`x`, `github`, `telegram`, `website`).
+6. Update `project.contactEmail`.
 
 ---
 
@@ -49,8 +40,7 @@ Edit `website/data/site-config.js`:
    - `CONTRIB_TELEGRAM_BOT_TOKEN` — bot token to notify you when someone applies or submits a donor TXID
    - `CONTRIB_TELEGRAM_CHAT_ID` — your private numeric Telegram chat ID
    - *(Optional)* `CONTRIB_WEBHOOK_URL` — Discord / Slack webhook fallback
-- *(Optional)* In Vercel **Project Settings → Environment Variables**, add:
-  - `MARKET_GPT_SERVER_URL` & `MARKET_GPT_API_KEY` — enables the read-only `/api/market` thin-client proxy connected to your private server (`api_server.py`) without ever exposing secrets or source code.
+- *(Optional)* `/api/market` stays locked (`403`) to anonymous website visitors so coin analysis & futures remain exclusive to the Paid Telegram Bot; approved private cluster partners can still authenticate via `MARKET_GPT_SERVER_URL` & `MARKET_GPT_API_KEY`.
 
 ---
 

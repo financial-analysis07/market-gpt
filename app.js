@@ -86,6 +86,36 @@
     el("publicInfoRepoSlug").textContent = project.publicInfoRepoSlug;
   }
 
+  // Dynamic Website Domain, Telegram Bot & Channel Links from SITE_CONFIG
+  const siteUrl = safeUrl(project.websiteUrl) || window.location.origin;
+  const hostDomain = siteUrl.replace(/^https?:\/\//i, "").replace(/\/.*$/, "") || "marketgpt.in";
+  if (el("contactWebsiteDomain")) el("contactWebsiteDomain").textContent = hostDomain;
+  if (el("footerDomainLabel")) el("footerDomainLabel").textContent = hostDomain;
+  if (el("contactOwnerEmail") && project.contactEmail && !project.contactEmail.endsWith("@example.com")) {
+    el("contactOwnerEmail").textContent = project.contactEmail;
+  }
+
+  const botUrl = safeUrl(project.telegramBotUrl);
+  const botReady = botUrl && botUrl !== "https://t.me/";
+  ["heroTelegramBotBtn", "inlineTelegramBotLink", "contactTelegramBotBtn", "footerTelegramBotLink"].forEach((id) => {
+    const a = el(id);
+    if (!a) return;
+    if (botReady) {
+      a.href = botUrl;
+    } else {
+      a.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        showToast("Set telegramBotUrl in website/data/site-config.js to link your @BotUsername!");
+      });
+    }
+  });
+  const chanUrl = safeUrl(project.telegramChannelUrl);
+  const chanReady = chanUrl && chanUrl !== "https://t.me/";
+  ["heroTelegramChannelBtn", "inlineTelegramChannelLink", "contactTelegramChannelBtn"].forEach((id) => {
+    const a = el(id);
+    if (a && chanReady) a.href = chanUrl;
+  });
+
   // Fundraising Goal & Allocation Breakdown
   const goalUsd = Number(fundraising.goalUsd || 15000);
   const donorsTotal = topDonors.reduce((acc, d) => acc + Math.max(0, Number(d.amountUsd || 0)), 0);
@@ -513,145 +543,75 @@
     });
   }
 
-  // Live Quant Terminal (/api/market server-side proxy)
-  const liveOutput = el("liveApiOutput");
-  const liveForm = el("liveAnalyzeForm");
-  const liveInput = el("liveSymbolInput");
-  const btnTop = el("btnLoadTopSetups");
-  const btnBreadth = el("btnLoadBreadth");
-  const btnCluster = el("btnLoadCluster");
-
-  function clearEl(node) {
-    while (node.firstChild) node.removeChild(node.firstChild);
+  // General Contact / Support / Contributor Approval Form (Live bot & futures run strictly in Telegram Bot)
+  const contactForm = el("contactForm");
+  let lastContactSummary = "";
+  const copyContactBtn = el("copyContactBtn");
+  if (copyContactBtn) {
+    copyContactBtn.addEventListener("click", () => {
+      if (lastContactSummary) copyText(lastContactSummary, "Message summary copied!");
+    });
   }
-
-  function appendLine(parent, label, value) {
-    const row = document.createElement("div");
-    row.className = "live-stat-item";
-    const lbl = document.createElement("span");
-    lbl.className = "muted small";
-    lbl.textContent = label;
-    const val = document.createElement("strong");
-    val.className = "mono";
-    val.textContent = value;
-    row.appendChild(lbl);
-    row.appendChild(val);
-    parent.appendChild(row);
-  }
-
-  function renderSetupCard(s) {
-    const card = document.createElement("div");
-    card.className = "live-setup-card";
-    const head = document.createElement("div");
-    head.className = "live-setup-head";
-    const title = document.createElement("strong");
-    title.textContent = `[${s.grade || "?"}] ${s.side || "BUY"} ${s.symbol || ""}`;
-    const conf = document.createElement("span");
-    conf.className = "live-conf-pill mono";
-    const confNum = typeof s.confidence === "number" ? `${s.confidence.toFixed(1)}%` : "N/A";
-    conf.textContent = `Conf ${confNum}`;
-    head.appendChild(title);
-    head.appendChild(conf);
-    card.appendChild(head);
-
-    const grid = document.createElement("div");
-    grid.className = "live-stat-grid";
-    const px = typeof s.current_price === "number" ? `$${s.current_price.toLocaleString("en-US", { maximumFractionDigits: 6 })}` : "N/A";
-    appendLine(grid, "Price", px);
-    appendLine(grid, "Strategy / Regime", `${s.strategy || "-"} / ${s.regime || "-"}`);
-    const tp = s.trade_plan || {};
-    if (tp.entry_price) {
-      appendLine(grid, "Entry / SL", `${tp.entry_price} / ${tp.stop_price || "-"}`);
-      appendLine(grid, "TP1 / TP2 (R:R)", `${tp.target_price || "-"} / ${tp.target_price_2 || "-"} (${tp.rr_ratio || "-"})`);
-    }
-    card.appendChild(grid);
-    return card;
-  }
-
-  async function queryLiveMarket(url) {
-    if (!liveOutput) return;
-    clearEl(liveOutput);
-    const loading = document.createElement("p");
-    loading.className = "muted small";
-    loading.textContent = "Querying private quant engine...";
-    liveOutput.appendChild(loading);
-    try {
-      const resp = await fetch(url);
-      const data = await parseJsonSafe(resp);
-      clearEl(liveOutput);
-      if (data && data.configured === false) {
-        const msg = document.createElement("p");
-        msg.className = "muted small";
-        msg.textContent = data.message || "Set MARKET_GPT_SERVER_URL and MARKET_GPT_API_KEY in Vercel Project Settings to enable live browser queries.";
-        liveOutput.appendChild(msg);
-        return;
-      }
-      if (!resp.ok || !data || !data.ok) {
-        throw new Error((data && data.error) || `Request failed (${resp.status})`);
-      }
-      if (Array.isArray(data.setups)) {
-        if (data.setups.length === 0) {
-          const empty = document.createElement("p");
-          empty.className = "muted small";
-          empty.textContent = "No active top setups right now.";
-          liveOutput.appendChild(empty);
-        } else {
-          data.setups.forEach((s) => liveOutput.appendChild(renderSetupCard(s)));
-        }
-      } else if (data.breadth) {
-        const b = data.breadth;
-        const box = document.createElement("div");
-        box.className = "live-setup-card";
-        const grid = document.createElement("div");
-        grid.className = "live-stat-grid";
-        appendLine(grid, "Environment", String(b.environment || "N/A"));
-        appendLine(grid, "Stance", String(b.stance || "N/A"));
-        appendLine(grid, "Above 20 EMA", b.above_20_ema_pct != null ? `${b.above_20_ema_pct}%` : "N/A");
-        appendLine(grid, "Advance / Decline", String(b.ad_ratio ?? "N/A"));
-        box.appendChild(grid);
-        liveOutput.appendChild(box);
-      } else if (data.cluster) {
-        const c = data.cluster;
-        const box = document.createElement("div");
-        box.className = "live-setup-card";
-        const grid = document.createElement("div");
-        grid.className = "live-stat-grid";
-        appendLine(grid, "Cluster Mode", String(c.mode || "vps-public-cluster-gateway"));
-        appendLine(grid, "Leader Role", `${c.role || "primary"} (${c.active_leader ? "ACTIVE" : "STANDBY"})`);
-        appendLine(grid, "Quant Tier", String(c.tier_label || c.tier || "auto"));
-        appendLine(grid, "Scans / Shard", `${c.scan_count ?? 0} | Shard ${(c.shard_index ?? 0) + 1}/${c.shard_total ?? 1}`);
-        appendLine(grid, "Venues", Array.isArray(c.venues) ? c.venues.join(", ") : "binance, bybit, okx");
-        box.appendChild(grid);
-        liveOutput.appendChild(box);
-      } else if (data.analysis) {
-        liveOutput.appendChild(renderSetupCard(data.analysis));
-      }
-    } catch (err) {
-      clearEl(liveOutput);
-      const errP = document.createElement("p");
-      errP.className = "form-status err";
-      errP.textContent = err.message || "Live query failed.";
-      liveOutput.appendChild(errP);
-    }
-  }
-
-  if (liveForm && liveInput) {
-    liveForm.addEventListener("submit", (e) => {
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const sym = String(liveInput.value || "BTC/USDT").trim().toUpperCase();
-      queryLiveMarket(`/api/market?action=analyze&symbol=${encodeURIComponent(sym)}`);
+      const statusEl = el("contactStatus");
+      const resultPanel = el("contactResultPanel");
+      const resultMsg = el("contactResultMsg");
+      const mailtoBtn = el("mailtoContactBtn");
+      const btn = el("contactSubmitBtn");
+
+      const fd = new FormData(contactForm);
+      const payload = {
+        kind: "contact",
+        name: String(fd.get("name") || "").trim(),
+        email: String(fd.get("email") || "").trim(),
+        telegram: String(fd.get("telegram") || "").trim(),
+        topic: String(fd.get("topic") || "").trim(),
+        message: String(fd.get("message") || "").trim(),
+        website_hp: String(fd.get("website_hp") || "").trim(),
+      };
+
+      statusEl.className = "form-status";
+      statusEl.textContent = "Sending message...";
+      if (resultPanel) resultPanel.classList.add("hidden");
+      btn.disabled = true;
+
+      try {
+        const resp = await fetch("/api/contribute", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await parseJsonSafe(resp);
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || "Please complete all required fields.");
+        }
+        lastContactSummary = data.summaryText || "";
+        const deliveredDirect = data.delivered === "telegram" || data.delivered === "webhook";
+        statusEl.className = "form-status ok";
+        statusEl.textContent = deliveredDirect ? "Message delivered!" : "Message prepared!";
+        if (resultMsg) {
+          resultMsg.textContent = deliveredDirect
+            ? `Thanks ${payload.name}! Your request (${payload.topic}) was delivered to support.`
+            : `Message validated! Copy or email it directly if Telegram relay env variables are not configured yet.`;
+        }
+        if (mailtoBtn) {
+          const toEmail = project.contactEmail && project.contactEmail !== "maintainer@example.com" ? project.contactEmail : "";
+          const subj = encodeURIComponent(`${hostDomain} Inquiry: ${payload.topic}`);
+          const body = encodeURIComponent(lastContactSummary);
+          mailtoBtn.href = `mailto:${encodeURIComponent(toEmail)}?subject=${subj}&body=${body}`;
+        }
+        if (resultPanel) resultPanel.classList.remove("hidden");
+        contactForm.reset();
+      } catch (err) {
+        statusEl.className = "form-status err";
+        statusEl.textContent = err.message || "Submission failed.";
+      } finally {
+        btn.disabled = false;
+      }
     });
   }
-  document.querySelectorAll(".sym-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const sym = chip.dataset.sym || "BTC/USDT";
-      if (liveInput) liveInput.value = sym;
-      queryLiveMarket(`/api/market?action=analyze&symbol=${encodeURIComponent(sym)}`);
-    });
-  });
-  if (btnTop) btnTop.addEventListener("click", () => queryLiveMarket("/api/market?action=top"));
-  if (btnBreadth) btnBreadth.addEventListener("click", () => queryLiveMarket("/api/market?action=breadth"));
-  if (btnCluster) btnCluster.addEventListener("click", () => queryLiveMarket("/api/market?action=cluster"));
 
   // Scroll Reveal Animations (staggered, non-blocking, safe fallback)
   const revealNodes = document.querySelectorAll(

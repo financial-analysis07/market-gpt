@@ -954,6 +954,7 @@ input[type="text"],
 input[type="email"],
 input[type="url"],
 input[type="number"],
+input[type="password"],
 select,
 textarea {
   width: 100%;
@@ -1044,6 +1045,7 @@ input:focus, select:focus, textarea:focus {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.25rem;
 }
 
@@ -1140,7 +1142,25 @@ input:focus, select:focus, textarea:focus {
 .live-analyze-form {
   display: flex;
   gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.live-key-row {
+  display: flex;
+  gap: 0.55rem;
   margin-bottom: 0.75rem;
+}
+
+.live-key-row input {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.contact-bot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.5rem;
 }
 
 .quick-chip-row {
@@ -1504,6 +1524,7 @@ input:focus, select:focus, textarea:focus {
   input[type="email"],
   input[type="url"],
   input[type="number"],
+  input[type="password"],
   select,
   textarea {
     font-size: 16px;
