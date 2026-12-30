@@ -1,9 +1,9 @@
 /**
- * Vercel Serverless Function: /api/market
- * Thin-client proxy forwarding read-only requests to the owner's private quant server.
- * Server URL and Bearer token stay exclusively in Vercel Environment Variables:
- *   MARKET_GPT_SERVER_URL - Private quant engine HTTPS endpoint
- *   MARKET_GPT_API_KEY    - Client Bearer API key issued by the private server
+ * Vercel Serverless Function: /api/market (hosted on https://marketgpt.in/api/market)
+ * Thin-client proxy forwarding read-only requests to the owner's private VPS quant cluster.
+ * VPS URL and Bearer token stay exclusively in Vercel Environment Variables:
+ *   MARKET_GPT_SERVER_URL - Private VPS quant engine HTTPS endpoint (e.g. https://vps-api.marketgpt.in)
+ *   MARKET_GPT_API_KEY    - Client Bearer API key generated on the VPS (.env PUBLIC_API_KEY)
  */
 
 const SYMBOL_RE = /^[A-Z0-9.\-]{1,16}(?:\/[A-Z0-9]{2,8})?$/;
@@ -11,6 +11,13 @@ const SYMBOL_RE = /^[A-Z0-9.\-]{1,16}(?:\/[A-Z0-9]{2,8})?$/;
 module.exports = async function handler(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
+
+  if (req.method === "OPTIONS") {
+    return res.status(204).end();
+  }
 
   if (req.method !== "GET") {
     return res.status(405).json({ ok: false, error: "Method not allowed. Use GET." });
@@ -22,7 +29,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({
       ok: false,
       configured: false,
-      message: "Private engine relay not configured. Use the Telegram bot or download client/market_gpt_client.py.",
+      message: "VPS engine relay not linked in Vercel yet. Set MARKET_GPT_SERVER_URL and MARKET_GPT_API_KEY on marketgpt.in.",
     });
   }
 
@@ -32,6 +39,8 @@ module.exports = async function handler(req, res) {
     upstreamPath = "/v1/market-breadth";
   } else if (action === "health") {
     upstreamPath = "/v1/health";
+  } else if (action === "cluster") {
+    upstreamPath = "/v1/cluster";
   } else if (action === "analyze") {
     const sym = String((req.query && req.query.symbol) || "BTC/USDT").toUpperCase().trim();
     if (!SYMBOL_RE.test(sym)) {
@@ -53,7 +62,7 @@ module.exports = async function handler(req, res) {
   } catch (err) {
     return res.status(502).json({
       ok: false,
-      error: "Private engine unreachable right now.",
+      error: "Private VPS engine unreachable right now.",
     });
   }
 };

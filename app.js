@@ -519,6 +519,7 @@
   const liveInput = el("liveSymbolInput");
   const btnTop = el("btnLoadTopSetups");
   const btnBreadth = el("btnLoadBreadth");
+  const btnCluster = el("btnLoadCluster");
 
   function clearEl(node) {
     while (node.firstChild) node.removeChild(node.firstChild);
@@ -609,6 +610,19 @@
         appendLine(grid, "Advance / Decline", String(b.ad_ratio ?? "N/A"));
         box.appendChild(grid);
         liveOutput.appendChild(box);
+      } else if (data.cluster) {
+        const c = data.cluster;
+        const box = document.createElement("div");
+        box.className = "live-setup-card";
+        const grid = document.createElement("div");
+        grid.className = "live-stat-grid";
+        appendLine(grid, "Cluster Mode", String(c.mode || "vps-public-cluster-gateway"));
+        appendLine(grid, "Leader Role", `${c.role || "primary"} (${c.active_leader ? "ACTIVE" : "STANDBY"})`);
+        appendLine(grid, "Quant Tier", String(c.tier_label || c.tier || "auto"));
+        appendLine(grid, "Scans / Shard", `${c.scan_count ?? 0} | Shard ${(c.shard_index ?? 0) + 1}/${c.shard_total ?? 1}`);
+        appendLine(grid, "Venues", Array.isArray(c.venues) ? c.venues.join(", ") : "binance, bybit, okx");
+        box.appendChild(grid);
+        liveOutput.appendChild(box);
       } else if (data.analysis) {
         liveOutput.appendChild(renderSetupCard(data.analysis));
       }
@@ -637,6 +651,7 @@
   });
   if (btnTop) btnTop.addEventListener("click", () => queryLiveMarket("/api/market?action=top"));
   if (btnBreadth) btnBreadth.addEventListener("click", () => queryLiveMarket("/api/market?action=breadth"));
+  if (btnCluster) btnCluster.addEventListener("click", () => queryLiveMarket("/api/market?action=cluster"));
 
   // Scroll Reveal Animations (staggered, non-blocking, safe fallback)
   const revealNodes = document.querySelectorAll(

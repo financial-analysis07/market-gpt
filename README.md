@@ -11,20 +11,22 @@ Vercel-ready project website featuring:
 
 ---
 
-### Quick Start for Users (Run Without Source Code Access)
-All AI models, signal logic, and keys run privately on the server. Users only clone this public client repository and run (zero `pip install` needed):
+### Quick Start for Users (Zero Config • Zero Source Code)
+All AI models, signal logic, and keys run privately on our VPS (`market-analyser`). Users simply visit **[https://marketgpt.in](https://marketgpt.in)** or clone this public client and run (zero `pip install` needed — connects to `https://marketgpt.in/api/market` automatically):
 
 ```bash
 git clone https://github.com/financial-analysis07/market-gpt.git
 cd market-gpt
-python client/market_gpt_client.py
-```
 
-Or run single commands:
-```bash
-python client/market_gpt_client.py --url https://your-server-url --key YOUR_CLIENT_KEY top
-python client/market_gpt_client.py --url https://your-server-url --key YOUR_CLIENT_KEY breadth
-python client/market_gpt_client.py --url https://your-server-url --key YOUR_CLIENT_KEY analyze BTC/USDT
+# Zero-config interactive mode (connects to https://marketgpt.in):
+python client/market_gpt_client.py
+
+# Or single commands / live cluster stream:
+python client/market_gpt_client.py top
+python client/market_gpt_client.py breadth
+python client/market_gpt_client.py cluster
+python client/market_gpt_client.py watch
+python client/market_gpt_client.py analyze BTC/USDT
 ```
 
 ---

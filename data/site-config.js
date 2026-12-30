@@ -11,6 +11,7 @@ window.SITE_CONFIG = {
     githubRepoSlug: "financial-analysis07/market-analyser",
     publicInfoRepoSlug: "financial-analysis07/market-gpt",
     publicInfoRepoUrl: "https://github.com/financial-analysis07/market-gpt",
+    websiteUrl: "https://marketgpt.in",
     visibility: "Private Repository (Invite-Only)",
     telegramChannelUrl: "https://t.me/", // Optional: add your public channel or bot invite link
     contactEmail: "maintainer@example.com",  // Replace with your preferred review email

@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070B14" />
-  <title>Crypto Scanner AI — Multi-Asset Quant Engine, Wealth AI, Training Fund &amp; Contributors</title>
+  <title>Crypto Scanner AI — Market-GPT Multi-Asset Quant Engine (marketgpt.in)</title>
+  <link rel="canonical" href="https://marketgpt.in/" />
   <meta name="description" content="Crypto Scanner AI: Hardware-adaptive multi-asset quant engine (Crypto, Gold, Silver, AAPL/TSLA Stocks), FinRL GPU MLP & FinBERT NLP, Binance/Bybit Portfolio & Wealth AI, Optional Auto-Trade (Default OFF), and HA cluster failover. Support our ~$15,000 USDT training goal or request private GitHub access." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -221,10 +222,11 @@
       <div class="live-api-grid">
         <div class="glass-card live-console-card">
           <div class="live-console-head">
-            <h3>🔍 Web Quant Terminal</h3>
+            <h3>🔍 Web Quant Terminal (marketgpt.in)</h3>
             <div class="live-quick-btns">
               <button type="button" class="btn btn-outline btn-sm" id="btnLoadTopSetups">Top Setups</button>
               <button type="button" class="btn btn-outline btn-sm" id="btnLoadBreadth">Market Breadth</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnLoadCluster">VPS Cluster</button>
             </div>
           </div>
 
@@ -254,22 +256,23 @@
         </div>
 
         <div class="glass-card thin-client-card">
-          <h3>💻 Run on Your PC (No Source Code Visible)</h3>
+          <h3>💻 Run on Your PC / Cluster Client (Zero Source Code)</h3>
           <p class="muted small">
-            Public users only download the lightweight client (<code>client/market_gpt_client.py</code>) — no Python strategies, weights, API keys, or bot tokens exist in the download.
+            Public users only download the thin client (<code>client/market_gpt_client.py</code>) — it connects automatically to <strong>https://marketgpt.in/api/market</strong> (backed by our VPS primary server), with zero source code, weights, or keys exposed.
           </p>
           <pre class="cli-code-box mono">git clone https://github.com/financial-analysis07/market-gpt.git
 cd market-gpt
 
-# Interactive mode (prompts once for server URL &amp; access key):
+# Zero-config interactive terminal (connects via marketgpt.in):
 python client/market_gpt_client.py
 
-# Or single-command queries:
-python client/market_gpt_client.py --url https://YOUR-API-URL --key YOUR_KEY top
-python client/market_gpt_client.py --url https://YOUR-API-URL --key YOUR_KEY analyze BTC/USDT</pre>
+# Cluster status &amp; live streaming VPS feed:
+python client/market_gpt_client.py cluster
+python client/market_gpt_client.py watch
+python client/market_gpt_client.py analyze BTC/USDT</pre>
           <div class="thin-client-notes">
-            <span>🔐 <strong>Server Protected:</strong> Your server enables <code>PUBLIC_API_ENABLED=true</code> + auto-generated <code>PUBLIC_API_KEY</code> in local <code>.env</code>.</span>
-            <span>🤖 <strong>Zero-Install Option:</strong> Message the official Telegram Bot or query via this website when Vercel env keys are linked.</span>
+            <span>🖥️ <strong>VPS Primary + Public Cluster:</strong> Node #1 runs privately on VPS with <code>PUBLIC_API_ENABLED=true</code>; Vercel at <strong>marketgpt.in</strong> proxies public clients safely without exposing VPS IP or source code.</span>
+            <span>🤖 <strong>Zero-Install Option:</strong> Message the official Telegram Bot or run queries directly in the Web Quant Terminal on the left.</span>
           </div>
         </div>
       </div>
