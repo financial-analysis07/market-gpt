@@ -1,21 +1,20 @@
 /**
- * Crypto Scanner AI — Central Website Configuration
+ * Market-GPT — Central Website Configuration
  * -------------------------------------------------
  * Edit this file before deploying to Vercel to insert your real wallet addresses,
  * update total raised toward the $15,000 USDT training goal, and list Top 10 donors.
  */
 window.SITE_CONFIG = {
   project: {
-    name: "Crypto Scanner AI",
+    name: "Market-GPT",
     tagline: "Hardware-Adaptive Multi-Asset Quant, FinRL GPU Engine, Portfolio & Wealth AI",
     publicInfoRepoSlug: "financial-analysis07/market-gpt",
     publicInfoRepoUrl: "https://github.com/financial-analysis07/market-gpt",
     websiteUrl: "https://marketgpt.in", // Update domain anytime here
-    visibility: "Private Repository (Invite-Only)",
     trialDays: 3, // Paid Telegram Bot free trial duration
     telegramBotUrl: "https://t.me/", // Add your public bot link, e.g. https://t.me/YourMarketGPTBot
     telegramChannelUrl: "https://t.me/+06RObVwX6rRiYjg1", // Public alerts channel invite link
-    contactEmail: "",  // Leave blank to keep owner email private (forms relay securely via /api/contribute)
+    contactEmail: "",  // Leave blank to keep owner email hidden (forms relay securely via Web3Forms or /api/contribute)
     web3formsAccessKey: "", // Easiest 1-line setup: get free Access Key at https://web3forms.com (keeps your email hidden)
     formspreeUrl: "",       // Or paste Formspree endpoint URL, e.g. https://formspree.io/f/xxxxxxxx
   },

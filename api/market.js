@@ -7,8 +7,8 @@
  * (3-Day Free Trial + limited-time Promo Codes via /redeem CODE) — NEVER over this public API.
  *
  * Environment Variables:
- *   MARKET_GPT_SERVER_URL - Private always-on Main Device HTTPS endpoint (VPS now, 128GB+ later)
- *   MARKET_GPT_API_KEY    - Private cluster gateway key kept strictly inside Vercel Env Vars
+ *   MARKET_GPT_SERVER_URL - Always-on Main Device HTTPS endpoint (VPS now, 128GB+ later)
+ *   MARKET_GPT_API_KEY    - Protected cluster gateway key kept strictly inside Vercel Env Vars
  */
 
 const PUBLIC_CLUSTER_GET_ACTIONS = new Set(["cluster", "health"]);

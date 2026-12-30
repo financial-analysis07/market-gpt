@@ -80,10 +80,10 @@
     });
   }
 
-  // Project Badges (keep private repo name hidden; show only public market-gpt repo)
+  // Project Badges (Market-GPT)
   if (project.publicInfoRepoSlug) {
     const heroRepo = el("heroRepoLabel");
-    if (heroRepo) heroRepo.textContent = `${project.publicInfoRepoSlug} • QUANT SHOWCASE`;
+    if (heroRepo) heroRepo.textContent = project.publicInfoRepoSlug;
   }
   const pubUrl = safeUrl(project.publicInfoRepoUrl);
   if (pubUrl) {
@@ -377,7 +377,7 @@
       if (entries.length === 0) {
         const emptyS = document.createElement("span");
         emptyS.className = "muted small";
-        emptyS.textContent = amt > 0 ? "Private Supporter" : "Claim with donation";
+        emptyS.textContent = amt > 0 ? "Anonymous Supporter" : "Claim with donation";
         sWrap.appendChild(emptyS);
       } else {
         entries.forEach(([label, url]) => {
@@ -438,7 +438,7 @@
       ].filter(Boolean).join("\n");
     }
     return [
-      "Private Repo Contributor Request",
+      "Market-GPT Contributor Request",
       `Name: ${payload.name}`,
       `GitHub: https://github.com/${payload.githubUsername}`,
       `Email: ${payload.email}`,
@@ -562,14 +562,14 @@
         panel.classList.remove("hidden");
 
         if (isDirectDelivery(data)) {
-          panelMsg.textContent = `Thanks ${payload.name}! Your request for @${payload.githubUsername} was delivered directly to the maintainer for private repo review.`;
+          panelMsg.textContent = `Thanks ${payload.name}! Your request for @${payload.githubUsername} was delivered directly to the Market-GPT team for review.`;
         } else {
           panelMsg.textContent = `Application validated for @${payload.githubUsername}! Copy the formatted application below or configure Web3Forms / Telegram relay.`;
         }
 
         const mailBtn = el("mailtoAppBtn");
         if (mailBtn && project.contactEmail && !project.contactEmail.endsWith("@example.com")) {
-          const subj = encodeURIComponent(`Private Repo Contributor Request: @${payload.githubUsername}`);
+          const subj = encodeURIComponent(`Market-GPT Contributor Request: @${payload.githubUsername}`);
           const body = encodeURIComponent(lastSummaryText);
           mailBtn.href = `mailto:${project.contactEmail}?subject=${subj}&body=${body}`;
           mailBtn.classList.remove("hidden");

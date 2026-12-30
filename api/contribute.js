@@ -1,6 +1,6 @@
 /**
  * Vercel Serverless Function: /api/contribute
- * Handles both Private Repo GitHub Contributor Applications and Donor TXID Leaderboard Claims.
+ * Handles Market-GPT GitHub Contributor Applications, Contact Inquiries & Donor TXID Claims.
  * Zero external npm dependencies (uses Node 20+ built-in fetch).
  *
  * Optional Vercel Environment Variables for instant notifications:
@@ -109,7 +109,7 @@ module.exports = async function handler(req, res) {
 
     structured = { kind, donorName, chain, amountUsd, txid, socialUrl, note, submittedAt };
     plainSummary = [
-      `Crypto Scanner AI — Donation Verification Claim`,
+      `Market-GPT — Donation Verification Claim`,
       `Donor: ${donorName}`,
       `Amount: ~$${amountUsd.toLocaleString("en-US")} (${chain})`,
       `TXID: ${txid}`,
@@ -179,7 +179,7 @@ module.exports = async function handler(req, res) {
 
     structured = { kind: "contributor", name, githubUsername: githubRaw, email, track, experience, pitch, submittedAt };
     plainSummary = [
-      `Crypto Scanner AI — Private GitHub Contributor Request`,
+      `Market-GPT — GitHub Contributor Request`,
       `Name: ${name}`,
       `GitHub: https://github.com/${githubRaw}`,
       `Email: ${email}`,
@@ -190,7 +190,7 @@ module.exports = async function handler(req, res) {
     ].filter(Boolean).join("\n");
 
     htmlMsg = [
-      `<b>🤝 PRIVATE REPO CONTRIBUTOR APPLICATION</b>`,
+      `<b>🤝 MARKET-GPT CONTRIBUTOR APPLICATION</b>`,
       `• <b>Name:</b> ${escHtml(name)}`,
       `• <b>GitHub ID:</b> <a href="https://github.com/${encodeURIComponent(githubRaw)}">@${escHtml(githubRaw)}</a>`,
       `• <b>Email:</b> <code>${escHtml(email)}</code>`,
