@@ -1,0 +1,59 @@
+/**
+ * Vercel Serverless Function: /api/market
+ * Thin-client proxy forwarding read-only requests to the owner's private quant server.
+ * Server URL and Bearer token stay exclusively in Vercel Environment Variables:
+ *   MARKET_GPT_SERVER_URL - Private quant engine HTTPS endpoint
+ *   MARKET_GPT_API_KEY    - Client Bearer API key issued by the private server
+ */
+
+const SYMBOL_RE = /^[A-Z0-9.\-]{1,16}(?:\/[A-Z0-9]{2,8})?$/;
+
+module.exports = async function handler(req, res) {
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+
+  if (req.method !== "GET") {
+    return res.status(405).json({ ok: false, error: "Method not allowed. Use GET." });
+  }
+
+  const baseUrl = String(process.env.MARKET_GPT_SERVER_URL || "").trim().replace(/\/+$/, "");
+  const apiKey = String(process.env.MARKET_GPT_API_KEY || "").trim();
+  if (!baseUrl || !apiKey) {
+    return res.status(200).json({
+      ok: false,
+      configured: false,
+      message: "Private engine relay not configured. Use the Telegram bot or download client/market_gpt_client.py.",
+    });
+  }
+
+  const action = String((req.query && req.query.action) || "top").toLowerCase().trim();
+  let upstreamPath = "/v1/top-setups";
+  if (action === "breadth") {
+    upstreamPath = "/v1/market-breadth";
+  } else if (action === "health") {
+    upstreamPath = "/v1/health";
+  } else if (action === "analyze") {
+    const sym = String((req.query && req.query.symbol) || "BTC/USDT").toUpperCase().trim();
+    if (!SYMBOL_RE.test(sym)) {
+      return res.status(400).json({ ok: false, error: "Invalid symbol format." });
+    }
+    upstreamPath = `/v1/analyze?symbol=${encodeURIComponent(sym)}`;
+  }
+
+  try {
+    const upstream = await fetch(`${baseUrl}${upstreamPath}`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        Accept: "application/json",
+      },
+    });
+    const data = await upstream.json();
+    return res.status(upstream.status).json(data);
+  } catch (err) {
+    return res.status(502).json({
+      ok: false,
+      error: "Private engine unreachable right now.",
+    });
+  }
+};

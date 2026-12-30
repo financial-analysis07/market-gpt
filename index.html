@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070B14" />
+  <title>Crypto Scanner AI — Multi-Asset Quant Engine, Wealth AI, Training Fund &amp; Contributors</title>
+  <meta name="description" content="Crypto Scanner AI: Hardware-adaptive multi-asset quant engine (Crypto, Gold, Silver, AAPL/TSLA Stocks), FinRL GPU MLP & FinBERT NLP, Binance/Bybit Portfolio & Wealth AI, Optional Auto-Trade (Default OFF), and HA cluster failover. Support our ~$15,000 USDT training goal or request private GitHub access." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-cyan" aria-hidden="true"></div>
+  <div class="bg-orb orb-emerald" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span class="brand-text">Crypto Scanner <span class="accent">AI</span></span>
+        <span class="badge-private">PRIVATE REPO</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#architecture">Architecture</a>
+        <a href="#donate">Donate ($15K Goal)</a>
+        <a href="#top-donors">Top 10 Donors</a>
+        <a href="#contribute" class="nav-cta">Request GitHub Access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="pill-row">
+          <span class="pill pill-lock">
+            <span class="dot"></span> Invite-Only Private Codebase
+          </span>
+          <span class="pill pill-goal">
+            🎯 AI Training Target: ~$15,000 USDT
+          </span>
+        </div>
+
+        <h1>Institutional Multi-Asset Quant &amp; <span class="gradient-text">FinRL Autonomous Wealth</span> Engine</h1>
+        <p class="hero-sub">
+          A production cross-platform quant platform running across <strong>Windows, Linux, Termux, and Android APK</strong> —
+          automatically scaling from <strong>&lt;4 GB mobile phones to 128 GB+ Multi-GPU Institutional servers</strong> across
+          <strong>Crypto, Gold/Silver (PAXG, XAU, XAG), and Blue-Chip Stocks (AAPL, TSLA, NVDA, SPY)</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#donate" class="btn btn-primary">💎 Donate Crypto ($15K Goal)</a>
+          <a href="#contribute" class="btn btn-secondary">🤝 Contribute via GitHub</a>
+          <a href="https://github.com/financial-analysis07/market-gpt" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="heroPublicInfoBtn">🌐 Public Info Repo</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <span class="metric-val">50 → 300</span>
+            <span class="metric-lbl">Auto-Scaled Markets</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">&lt;4GB – 128GB+</span>
+            <span class="metric-lbl">CPU + CUDA GPU + FinBERT</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">Wealth AI</span>
+            <span class="metric-lbl">Crypto + Stocks + Metals</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">HA Failover</span>
+            <span class="metric-lbl">PC + VPS + Android APK</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card glass-card">
+        <div class="card-top-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="mono muted" id="heroRepoLabel">financial-analysis07/market-analyser • PRIVATE</span>
+        </div>
+        <div class="terminal-body mono">
+          <div class="term-line"><span class="t-dim">$</span> engine.status --profile institutional_quant --128gb-gpu</div>
+          <div class="term-row"><span class="t-green">✔</span> analyzer.py + tradfi_engine.py — Crypto + Stocks (AAPL/TSLA) + Gold/Silver</div>
+          <div class="term-row"><span class="t-green">✔</span> orderflow.py — Funding, OI Delta, Book Depth &amp; Tape Stream</div>
+          <div class="term-row"><span class="t-green">✔</span> finrl_engine.py — 96-Tree GBDT + 3-Layer CUDA GPU MLP</div>
+          <div class="term-row"><span class="t-green">✔</span> news_engine.py — 30s Multi-Feed + Negation Guard + FinBERT GPU</div>
+          <div class="term-row"><span class="t-green">✔</span> portfolio_engine.py — Binance/Bybit AI + Multi-Asset Wealth Manager</div>
+          <div class="term-row"><span class="t-green">✔</span> auto_trader.py — Spot &amp; Futures Execution (Strictly OFF by Default)</div>
+          <div class="term-row"><span class="t-green">✔</span> cluster_manager.py — Multi-Device Cloud Election &amp; State Sync</div>
+          <div class="term-divider"></div>
+          <div class="term-row"><span class="t-amber">⚡</span> Training Compute Goal: <strong class="t-white">~$15,000 USDT</strong></div>
+          <div class="term-row"><span class="t-cyan">🔒</span> Repo Access: <strong class="t-white">Approved Contributors Only</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE / ABOUT -->
+    <section id="architecture" class="section container">
+      <div class="section-head">
+        <span class="section-kicker">ABOUT THE PROJECT</span>
+        <h2>Hardware-Adaptive Quant &amp; Multi-Asset Wealth Architecture</h2>
+        <p>Automatically adjusts workers, ML model depth, news NLP, and market coverage (<code>50 → 300</code> pairs) to match whatever device you run on.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="glass-card feature-card">
+          <div class="f-icon">📊</div>
+          <h3>Crypto, Stocks &amp; Precious Metals</h3>
+          <p>Scans dynamic crypto markets across <code>15m</code>/<code>1h</code>/<code>4h</code> with RSI, MACD, SuperTrend, CMF, OBV &amp; VWAP — plus Gold (<code>PAXG</code>, <code>XAU</code>), Silver (<code>XAG</code>), and US Equities (<code>AAPL</code>, <code>TSLA</code>, <code>NVDA</code>, <code>SPY</code>) on 128 GB+ &amp; on-demand.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="f-icon">🧠</div>
+          <h3>FinRL, GBDT &amp; CUDA GPU Deep ML</h3>
+          <p>Combines Q-learning regime weights with up to a <strong>96-tree GBDT ensemble + 3-layer CUDA PyTorch MLP</strong>, walk-forward backtests (<code>14d → 365d</code>), and local FinBERT GPU news sentiment with negation filtering.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="f-icon">🏛️</div>
+          <h3>Portfolio AI &amp; Wealth Manager</h3>
+          <p>Keeps Binance &amp; Bybit analytics isolated while uniting Crypto, Equities, Gold/Silver, and Cash under Balanced, Growth, or Preservation mandates with macro-adaptive dollar rebalancing.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="f-icon">⚙️</div>
+          <h3>Zero-Custody + Optional Auto-Trade</h3>
+          <p>Portfolio diagnostics need Read-Only keys only. Optional Spot &amp; Futures Auto-Trade is strictly <strong>OFF by default</strong>, enforces zero-withdrawal permissions, fee-adjusted <code>&gt;2%</code> targets, and off-exchange TradFi safety blocks.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="f-icon">🖥️</div>
+          <h3>Cross-Platform HA Cluster &amp; Sync</h3>
+          <p>Runs across Windows, Linux VPS, Termux, and Android Studio APK with encrypted GitHub snapshot syncing and seamless multi-node leader failover.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="f-icon">🔒</div>
+          <h3>Private Repository Governance</h3>
+          <p>Source code is kept private to protect proprietary signal calibration, cluster orchestration, and subscriber integrity. Only vetted contributors receive collaborator invites.</p>
+        </article>
+      </div>
+
+      <div class="glass-card donors-card tiers-card" style="margin-top: 2rem;">
+        <div class="table-scroll">
+          <table class="donors-table mobile-cards-table tiers-table">
+            <thead>
+              <tr>
+                <th>System Hardware</th>
+                <th>Auto Tier</th>
+                <th>Markets Scanned</th>
+                <th>ML / GPU / NLP Depth</th>
+                <th>Backtest &amp; News Refresh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Hardware"><strong>&lt; 4 GB RAM</strong> (Mobile)</td>
+                <td data-label="Tier" class="mono">mobile_light</td>
+                <td data-label="Markets">50 Crypto Pairs</td>
+                <td data-label="ML / NLP">Rule Confluence + RSS Keywords</td>
+                <td data-label="Backtest &amp; News">14d / 8 syms • News every 15m</td>
+              </tr>
+              <tr>
+                <td data-label="Hardware"><strong>4–14 GB RAM</strong></td>
+                <td data-label="Tier" class="mono">pro_quant</td>
+                <td data-label="Markets">75–100 Crypto Pairs</td>
+                <td data-label="ML / NLP">8–12 Trees + Small CUDA MLP (8GB+ GPU)</td>
+                <td data-label="Backtest &amp; News">30–60d / 12–20 syms • News 4–7m</td>
+              </tr>
+              <tr>
+                <td data-label="Hardware"><strong>15–47 GB</strong> or <strong>12GB+ GPU</strong></td>
+                <td data-label="Tier" class="mono">deep_quant</td>
+                <td data-label="Markets">150 Crypto Pairs</td>
+                <td data-label="ML / NLP">24 Trees + Deep GPU MLP + FinBERT</td>
+                <td data-label="Backtest &amp; News">90d / 30 syms • 1yr DB • News 2m</td>
+              </tr>
+              <tr>
+                <td data-label="Hardware"><strong>48–119 GB RAM</strong> (64GB)</td>
+                <td data-label="Tier" class="mono">ultra_quant</td>
+                <td data-label="Markets">200 Crypto Pairs</td>
+                <td data-label="ML / NLP">48 Trees + Deep GPU MLP + FinBERT</td>
+                <td data-label="Backtest &amp; News">180d / 50 syms • 2yr DB • News 1m</td>
+              </tr>
+              <tr class="tier-highlight">
+                <td data-label="Hardware"><strong>128 GB+ RAM</strong> (+ Multi-GPU)</td>
+                <td data-label="Tier"><span class="rank-pill rank-1">institutional_quant</span></td>
+                <td data-label="Markets"><strong>300 Multi-Asset</strong> (Crypto + Stocks + Gold/Silver)</td>
+                <td data-label="ML / NLP"><strong>96 Trees + 3-Layer GPU MLP + FinBERT GPU + Wealth AI</strong></td>
+                <td data-label="Backtest &amp; News"><strong>365d / 100 syms • 4yr DB • 30s Hot News</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONATIONS & $15K TRAINING GOAL -->
+    <section id="donate" class="section container">
+      <div class="section-head">
+        <span class="section-kicker">SUPPORT AI TRAINING &amp; INFRASTRUCTURE</span>
+        <h2>Help Fund Our <span class="accent-amber">~$15,000 USDT</span> Training Goal</h2>
+        <p id="goalSummaryText">
+          We need approximately <strong>$15,000 USDT</strong> to train deep reinforcement models on multi-year orderbook/OHLCV history, run dedicated multi-region VPS clusters, and fund independent security reviews.
+        </p>
+      </div>
+
+      <div class="donate-layout">
+        <!-- Goal Progress & Breakdown -->
+        <div class="glass-card goal-panel">
+          <div class="goal-header">
+            <div>
+              <span class="goal-label">TRAINING FUNDRAISING PROGRESS</span>
+              <div class="goal-numbers">
+                <strong id="raisedDisplay">$0</strong>
+                <span class="goal-target">/ <span id="goalDisplay">$15,000</span> USDT</span>
+              </div>
+            </div>
+            <span class="goal-pct-badge mono" id="goalPctBadge">0.0%</span>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalProgressBar">
+            <div class="progress-fill" id="goalProgressFill" style="width: 0%"></div>
+          </div>
+
+          <p class="goal-note">
+            Every verified crypto donation directly accelerates GPU training runs and infrastructure uptime. Donors contributing to the fund can also claim a spot in our <strong>Top 10 Donors Hall of Fame</strong> with their name and social link.
+          </p>
+
+          <h3 class="sub-heading">Where the ~$15,000 USDT Goes</h3>
+          <div class="alloc-list" id="allocationList"></div>
+        </div>
+
+        <!-- Multi-Chain Wallet Selector -->
+        <div class="glass-card wallet-panel">
+          <div class="wallet-panel-head">
+            <h3>Donate Crypto (Multi-Chain)</h3>
+            <span class="muted small">Select chain &amp; verify network before sending</span>
+          </div>
+
+          <div class="chain-tabs" id="chainTabs" role="tablist" aria-label="Supported Crypto Networks"></div>
+
+          <div class="wallet-box" id="walletDetails">
+            <div class="wallet-meta">
+              <span class="wallet-chain-name" id="walletNetworkTitle">Tron Network (TRC20)</span>
+              <span class="wallet-badge" id="walletBadge">Low Fee</span>
+            </div>
+
+            <div class="supported-assets" id="walletAssets"></div>
+
+            <div class="address-card">
+              <div class="qr-frame" id="qrFrame">
+                <canvas id="walletQrCanvas" width="148" height="148" aria-label="Donation wallet QR code"></canvas>
+                <span class="qr-caption" id="qrCaption">Scan to Donate</span>
+              </div>
+              <div class="addr-info">
+                <span class="addr-lbl">Official Deposit Address</span>
+                <code class="addr-value mono" id="walletAddress">Loading...</code>
+                <div class="addr-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="copyAddrBtn">📋 Copy Address</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="openClaimBtn">🏆 Submit TXID for Top 10 List</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="config-warning hidden" id="placeholderWarn">
+              ⚠️ Placeholder address active — replace wallet addresses in <code>website/data/site-config.js</code> before accepting live donations on Vercel.
+            </div>
+
+            <div class="network-warning" id="walletWarning">
+              ⚠️ Double-check network selection before transferring funds.
+            </div>
+          </div>
+
+          <!-- Optional TXID Claim Drawer -->
+          <form class="claim-form hidden" id="donorClaimForm" novalidate>
+            <div class="claim-head">
+              <h4>Verify Donation &amp; Claim Leaderboard Spot</h4>
+              <button type="button" class="close-btn" id="closeClaimBtn" aria-label="Close claim form">✕</button>
+            </div>
+            <div class="form-row-2">
+              <label>
+                <span>Display Name / Alias *</span>
+                <input type="text" name="name" required maxlength="80" placeholder="e.g. Alex Quant" />
+              </label>
+              <label>
+                <span>Network / Asset *</span>
+                <input type="text" name="chain" id="claimChainInput" required maxlength="40" placeholder="e.g. USDT (TRC20)" />
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label>
+                <span>Approx. Value (USDT) *</span>
+                <input type="number" name="amountUsd" required min="1" step="any" placeholder="e.g. 500" />
+              </label>
+              <label>
+                <span>Social Link (X / GitHub / Telegram)</span>
+                <input type="url" name="socialUrl" maxlength="160" placeholder="https://x.com/yourhandle" />
+              </label>
+            </div>
+            <label>
+              <span>Transaction Hash (TXID) *</span>
+              <input type="text" name="txid" required maxlength="140" class="mono" placeholder="Paste blockchain TX hash for verification" />
+            </label>
+            <label>
+              <span>Short Message (Optional)</span>
+              <input type="text" name="note" maxlength="160" placeholder="Optional note for Top 10 Donors board" />
+            </label>
+            <input type="text" name="website_hp" class="hp-field" tabindex="-1" autocomplete="off" />
+            <div class="claim-actions">
+              <button type="submit" class="btn btn-primary btn-sm" id="claimSubmitBtn">Submit TXID for Review</button>
+              <span class="form-status" id="claimStatus"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP 10 DONORS LEADERBOARD -->
+    <section id="top-donors" class="section container">
+      <div class="section-head">
+        <span class="section-kicker">HALL OF FAME</span>
+        <h2>Top 10 Donors &amp; Supporters</h2>
+        <p>Recognizing the top 10 backers helping reach our ~$15,000 USDT training target, along with their verified social profiles.</p>
+      </div>
+
+      <div class="glass-card donors-card">
+        <div class="table-scroll">
+          <table class="donors-table mobile-cards-table donors-list-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Donor Name</th>
+                <th>Contribution</th>
+                <th>Network / Tier</th>
+                <th>Social Links</th>
+              </tr>
+            </thead>
+            <tbody id="topDonorsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVATE REPO CONTRIBUTOR FORM -->
+    <section id="contribute" class="section container">
+      <div class="contribute-grid">
+        <div class="contribute-info">
+          <span class="section-kicker">PRIVATE GITHUB REPOSITORY</span>
+          <h2>Apply to Contribute Code</h2>
+          <p>
+            <strong>Crypto Scanner AI</strong> is maintained as an invite-only <strong>private repository</strong>. Access is granted selectively to trusted engineers, quant researchers, and security reviewers.
+          </p>
+
+          <ul class="check-list">
+            <li><span>🔐</span><div><strong>Selective Private Access:</strong> Provide your GitHub username so we can review your profile and send a direct repository collaborator invite.</div></li>
+            <li><span>🤖</span><div><strong>High-Impact Tracks:</strong> FinRL reinforcement training, CCXT exchange integrations, Android/Kotlin &amp; Chaquopy, or failover infrastructure.</div></li>
+            <li><span>📜</span><div><strong>Private Code Stewardship:</strong> Approved contributors agree not to leak, resell, or publicly mirror private repository source code.</div></li>
+          </ul>
+
+          <div class="repo-badge-box mono">
+            <span>Primary Source Repo:</span>
+            <strong id="contribRepoSlug">financial-analysis07/market-analyser</strong>
+            <span class="status-lock">🔒 Private</span>
+          </div>
+          <p class="muted small" style="margin-top:0.55rem">
+            Public Website &amp; Info Repo (no core source code):
+            <a id="publicInfoRepoLink" href="https://github.com/financial-analysis07/market-gpt" target="_blank" rel="noopener noreferrer">
+              <code id="publicInfoRepoSlug">financial-analysis07/market-gpt</code>
+            </a>
+          </p>
+        </div>
+
+        <form class="glass-card contrib-form" id="contribForm" novalidate>
+          <h3>Contributor Access Application</h3>
+
+          <div class="form-row-2">
+            <label>
+              <span>Full Name / Handle *</span>
+              <input type="text" name="name" required maxlength="80" placeholder="e.g. Samira Patel" />
+            </label>
+            <label>
+              <span>GitHub Username (for Invite) *</span>
+              <input type="text" name="githubUsername" id="githubInput" required maxlength="39" placeholder="e.g. octocat" />
+              <small class="field-hint mono" id="githubPreview">github.com/...</small>
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label>
+              <span>Contact Email *</span>
+              <input type="email" name="email" required maxlength="120" placeholder="you@domain.com" />
+            </label>
+            <label>
+              <span>Primary Contribution Area *</span>
+              <select name="track" required>
+                <option value="">Select track...</option>
+                <option value="Quant Strategy, CUDA GPU MLP & FinRL">Quant Strategy, CUDA GPU MLP &amp; FinRL</option>
+                <option value="Multi-Asset Stocks, Metals & Wealth AI">Multi-Asset Stocks, Metals &amp; Wealth AI</option>
+                <option value="CCXT Exchange, Portfolio APIs & Auto-Trade">CCXT Exchange, Portfolio APIs &amp; Auto-Trade</option>
+                <option value="FinBERT News NLP & Macro Data">FinBERT News NLP &amp; Macro Data</option>
+                <option value="Android App (Kotlin / Chaquopy)">Android App (Kotlin / Chaquopy)</option>
+                <option value="Backend, SQLite Sync & HA Cluster">Backend, SQLite Sync &amp; HA Cluster</option>
+                <option value="Security Audit & Testing">Security Audit &amp; Testing</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            <span>Relevant Experience / Public Repos / LinkedIn</span>
+            <input type="text" name="experience" maxlength="300" placeholder="Links or brief summary of Python, ML, CCXT, or Android work" />
+          </label>
+
+          <label>
+            <span>How would you like to contribute to this private project? *</span>
+            <textarea name="pitch" required rows="4" maxlength="1000" placeholder="Describe what module, feature, optimization, or bug fix you want to collaborate on..."></textarea>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" name="agreed" required />
+            <span>I understand this is a <strong>private repository</strong> and agree to confidentiality &amp; responsible contributor conduct if granted access.</span>
+          </label>
+
+          <input type="text" name="website_hp" class="hp-field" tabindex="-1" autocomplete="off" />
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary" id="contribSubmitBtn">Submit Contributor Request</button>
+            <span class="form-status" id="contribStatus"></span>
+          </div>
+
+          <div class="result-panel hidden" id="contribResultPanel">
+            <p id="contribResultMsg"></p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="copyAppBtn">📋 Copy Formatted Application</button>
+              <a class="btn btn-ghost btn-sm" id="mailtoAppBtn" href="#">✉️ Email Application</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Crypto Scanner AI</strong> — Private Quant Engine &amp; Portfolio AI
+        <p class="muted small">Analytics &amp; decision tooling only — not financial advice. Always verify chain/network before crypto donations.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/financial-analysis07/market-gpt" target="_blank" rel="noopener noreferrer" id="footerPublicInfoLink">Public Info Repo</a>
+        <a href="#donate">Training Fund ($15K)</a>
+        <a href="#top-donors">Top 10 Donors</a>
+        <a href="#contribute">Contributor Form</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./vendor/qrcode.js"></script>
+  <script src="./data/site-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

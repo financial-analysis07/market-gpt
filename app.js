@@ -1,0 +1,545 @@
+(() => {
+  const cfg = window.SITE_CONFIG || {};
+  const project = cfg.project || {};
+  const fundraising = cfg.fundraising || {};
+  const wallets = Array.isArray(cfg.wallets) ? cfg.wallets : [];
+  const topDonors = Array.isArray(cfg.topDonors) ? cfg.topDonors : [];
+
+  const el = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const toast = el("toast");
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+
+  function safeUrl(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    if (s.startsWith("https://") || s.startsWith("http://")) return s;
+    return "";
+  }
+
+  const prefersReducedMotion = Boolean(
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  // Scroll Progress Bar
+  const scrollProg = el("scrollProgress");
+  if (scrollProg) {
+    const updateScrollBar = () => {
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      scrollProg.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    window.addEventListener("scroll", updateScrollBar, { passive: true });
+    updateScrollBar();
+  }
+
+  // Mobile Nav Drawer (animated + close on outside tap / Escape)
+  const navToggle = el("navToggle");
+  const navLinks = el("navLinks");
+  if (navToggle && navLinks) {
+    const setNavOpen = (open) => {
+      navLinks.classList.toggle("open", open);
+      navToggle.classList.toggle("is-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+    };
+    navToggle.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      setNavOpen(!navLinks.classList.contains("open"));
+    });
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => setNavOpen(false));
+    });
+    document.addEventListener("click", (ev) => {
+      if (navLinks.classList.contains("open") && !navLinks.contains(ev.target) && !navToggle.contains(ev.target)) {
+        setNavOpen(false);
+      }
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && navLinks.classList.contains("open")) {
+        setNavOpen(false);
+      }
+    });
+  }
+
+  // Project Badges
+  if (project.githubRepoSlug) {
+    const heroRepo = el("heroRepoLabel");
+    const contribRepo = el("contribRepoSlug");
+    if (heroRepo) heroRepo.textContent = `${project.githubRepoSlug} • PRIVATE`;
+    if (contribRepo) contribRepo.textContent = project.githubRepoSlug;
+  }
+  const pubUrl = safeUrl(project.publicInfoRepoUrl);
+  if (pubUrl) {
+    ["heroPublicInfoBtn", "publicInfoRepoLink", "footerPublicInfoLink"].forEach((id) => {
+      const a = el(id);
+      if (a) a.href = pubUrl;
+    });
+  }
+  if (project.publicInfoRepoSlug && el("publicInfoRepoSlug")) {
+    el("publicInfoRepoSlug").textContent = project.publicInfoRepoSlug;
+  }
+
+  // Fundraising Goal & Allocation Breakdown
+  const goalUsd = Number(fundraising.goalUsd || 15000);
+  const donorsTotal = topDonors.reduce((acc, d) => acc + Math.max(0, Number(d.amountUsd || 0)), 0);
+  const raisedUsd = fundraising.autoFromDonors ? donorsTotal : Math.max(0, Number(fundraising.raisedUsd || 0));
+  const pct = goalUsd > 0 ? Math.min(100, (raisedUsd / goalUsd) * 100) : 0;
+
+  if (el("raisedDisplay")) el("raisedDisplay").textContent = `$${raisedUsd.toLocaleString("en-US")}`;
+  if (el("goalDisplay")) el("goalDisplay").textContent = `$${goalUsd.toLocaleString("en-US")}`;
+  if (el("goalPctBadge")) el("goalPctBadge").textContent = `${pct.toFixed(1)}%`;
+  if (el("goalProgressFill")) {
+    el("goalProgressFill").style.width = prefersReducedMotion ? `${pct.toFixed(1)}%` : "0%";
+  }
+  if (el("goalProgressBar")) el("goalProgressBar").setAttribute("aria-valuenow", String(Math.round(pct)));
+  if (el("goalSummaryText") && fundraising.targetSummary) {
+    el("goalSummaryText").textContent = fundraising.targetSummary;
+  }
+
+  let goalAnimated = prefersReducedMotion;
+  const runGoalAnimation = () => {
+    if (goalAnimated) return;
+    goalAnimated = true;
+    const fill = el("goalProgressFill");
+    if (fill) {
+      requestAnimationFrame(() => {
+        fill.style.width = `${pct.toFixed(1)}%`;
+      });
+    }
+    const raisedEl = el("raisedDisplay");
+    if (raisedEl && raisedUsd > 0) {
+      const startTs = performance.now();
+      const dur = 750;
+      const tick = (nowTs) => {
+        const t = Math.min(1, (nowTs - startTs) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        raisedEl.textContent = `$${Math.round(raisedUsd * eased).toLocaleString("en-US")}`;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  };
+
+  const allocList = el("allocationList");
+  if (allocList && Array.isArray(fundraising.allocationBreakdown)) {
+    allocList.innerHTML = "";
+    fundraising.allocationBreakdown.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "alloc-item";
+      const top = document.createElement("div");
+      top.className = "alloc-top";
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = item.title || "";
+      const amtSpan = document.createElement("span");
+      amtSpan.className = "alloc-amt mono";
+      amtSpan.textContent = `$${Number(item.amountUsd || 0).toLocaleString("en-US")} (${Number(item.pct || 0)}%)`;
+      top.append(titleSpan, amtSpan);
+      const desc = document.createElement("p");
+      desc.textContent = item.detail || "";
+      card.append(top, desc);
+      allocList.appendChild(card);
+    });
+  }
+
+  // Multi-Chain Donation Wallets
+  const chainTabs = el("chainTabs");
+  let activeWallet = wallets[0] || null;
+
+  function renderQr(address, isPlaceholder) {
+    const canvas = el("walletQrCanvas");
+    const frame = el("qrFrame");
+    const caption = el("qrCaption");
+    if (!canvas || typeof window.qrcode !== "function") return;
+    if (frame) frame.classList.toggle("is-placeholder", Boolean(isPlaceholder));
+    if (caption) caption.textContent = isPlaceholder ? "Demo Placeholder" : "Scan to Donate";
+
+    const text = String(address || "").trim();
+    const ctx = canvas.getContext("2d");
+    if (!ctx || !text) return;
+
+    const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 2));
+    const displaySize = 140;
+    canvas.width = displaySize * dpr;
+    canvas.height = displaySize * dpr;
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    try {
+      const qr = window.qrcode(0, "M");
+      qr.addData(text);
+      qr.make();
+      const count = qr.getModuleCount();
+      const quiet = 4;
+      const total = count + quiet * 2;
+      const cell = canvas.width / total;
+      ctx.fillStyle = "#070b14";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            const x = Math.floor((c + quiet) * cell);
+            const y = Math.floor((r + quiet) * cell);
+            const w = Math.ceil((c + quiet + 1) * cell) - x;
+            const h = Math.ceil((r + quiet + 1) * cell) - y;
+            ctx.fillRect(x, y, w, h);
+          }
+        }
+      }
+    } catch {
+      ctx.fillStyle = "#0f172a";
+      ctx.font = `${12 * dpr}px sans-serif`;
+      ctx.fillText("QR Error", 24 * dpr, 74 * dpr);
+    }
+  }
+
+  function renderWallet(wallet, animateSwap = false) {
+    if (!wallet) return;
+    activeWallet = wallet;
+    const detailsBox = el("walletDetails");
+    if (animateSwap && detailsBox && !prefersReducedMotion) {
+      detailsBox.classList.remove("wallet-swap");
+      void detailsBox.offsetWidth;
+      detailsBox.classList.add("wallet-swap");
+    }
+    if (el("walletNetworkTitle")) el("walletNetworkTitle").textContent = wallet.network || "";
+    if (el("walletBadge")) el("walletBadge").textContent = wallet.badge || "Crypto";
+    if (el("walletAddress")) el("walletAddress").textContent = wallet.address || "Not configured";
+    if (el("walletWarning")) el("walletWarning").textContent = `⚠️ ${wallet.warning || "Verify network before transfer."}`;
+    if (el("claimChainInput") && !el("claimChainInput").value) {
+      el("claimChainInput").value = `${wallet.symbol} (${wallet.network})`;
+    }
+
+    const isPlaceholder = !wallet.address || String(wallet.address).startsWith("YOUR_");
+    const warnEl = el("placeholderWarn");
+    if (warnEl) warnEl.classList.toggle("hidden", !isPlaceholder);
+    renderQr(wallet.address, isPlaceholder);
+
+    const assetsEl = el("walletAssets");
+    if (assetsEl) {
+      assetsEl.innerHTML = "";
+      (wallet.assets || []).forEach((asset) => {
+        const chip = document.createElement("span");
+        chip.className = "asset-chip mono";
+        chip.textContent = asset;
+        assetsEl.appendChild(chip);
+      });
+    }
+
+    if (chainTabs) {
+      chainTabs.querySelectorAll(".chain-tab").forEach((btn) => {
+        const selected = btn.dataset.walletId === wallet.id;
+        btn.classList.toggle("active", selected);
+        btn.setAttribute("aria-selected", String(selected));
+      });
+    }
+  }
+
+  if (chainTabs && wallets.length > 0) {
+    chainTabs.innerHTML = "";
+    wallets.forEach((w) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chain-tab";
+      btn.role = "tab";
+      btn.dataset.walletId = w.id;
+      btn.textContent = w.symbol;
+      btn.addEventListener("click", () => {
+        if (el("claimChainInput")) el("claimChainInput").value = `${w.symbol} (${w.network})`;
+        renderWallet(w, true);
+      });
+      chainTabs.appendChild(btn);
+    });
+    renderWallet(wallets[0], false);
+  }
+
+  if (el("copyAddrBtn")) {
+    el("copyAddrBtn").addEventListener("click", async () => {
+      if (!activeWallet || !activeWallet.address) return;
+      try {
+        await navigator.clipboard.writeText(activeWallet.address);
+        showToast(`Copied ${activeWallet.network} address`);
+      } catch {
+        showToast("Copy blocked by browser — select the address text manually.");
+      }
+    });
+  }
+
+  // Donor Claim Toggle
+  const claimForm = el("donorClaimForm");
+  if (el("openClaimBtn") && claimForm) {
+    el("openClaimBtn").addEventListener("click", () => {
+      claimForm.classList.remove("hidden");
+      if (activeWallet && el("claimChainInput")) {
+        el("claimChainInput").value = `${activeWallet.symbol} (${activeWallet.network})`;
+      }
+    });
+  }
+  if (el("closeClaimBtn") && claimForm) {
+    el("closeClaimBtn").addEventListener("click", () => claimForm.classList.add("hidden"));
+  }
+
+  // Top 10 Donors Table
+  const donorsBody = el("topDonorsBody");
+  if (donorsBody) {
+    donorsBody.innerHTML = "";
+    const sorted = [...topDonors]
+      .sort((a, b) => Number(a.rank || 99) - Number(b.rank || 99))
+      .slice(0, 10);
+
+    sorted.forEach((d, idx) => {
+      const rank = Number(d.rank || idx + 1);
+      const tr = document.createElement("tr");
+
+      const tdRank = document.createElement("td");
+      tdRank.dataset.label = "Rank";
+      const rSpan = document.createElement("span");
+      rSpan.className = `rank-pill ${rank <= 3 ? `rank-${rank}` : ""}`;
+      rSpan.textContent = rank === 1 ? "👑 #1" : rank === 2 ? "🥈 #2" : rank === 3 ? "🥉 #3" : `#${rank}`;
+      tdRank.appendChild(rSpan);
+
+      const tdName = document.createElement("td");
+      tdName.dataset.label = "Donor";
+      const strongName = document.createElement("strong");
+      strongName.textContent = d.name || `Supporter #${rank}`;
+      tdName.appendChild(strongName);
+      if (d.note) {
+        const noteSpan = document.createElement("span");
+        noteSpan.className = "donor-note";
+        noteSpan.textContent = d.note;
+        tdName.appendChild(noteSpan);
+      }
+
+      const tdAmt = document.createElement("td");
+      tdAmt.dataset.label = "Contribution";
+      tdAmt.className = "mono";
+      const amt = Number(d.amountUsd || 0);
+      tdAmt.textContent = amt > 0 ? `$${amt.toLocaleString("en-US")} USDT` : "Open Spot";
+
+      const tdChain = document.createElement("td");
+      tdChain.dataset.label = "Network / Tier";
+      tdChain.textContent = d.chain || "Any Chain";
+
+      const tdSocials = document.createElement("td");
+      tdSocials.dataset.label = "Social Links";
+      const sWrap = document.createElement("div");
+      sWrap.className = "social-pills";
+      const soc = d.socials || {};
+      const entries = [
+        ["X / Twitter", safeUrl(soc.x)],
+        ["GitHub", safeUrl(soc.github)],
+        ["Telegram", safeUrl(soc.telegram)],
+        ["Website", safeUrl(soc.website)],
+      ].filter(([, u]) => Boolean(u));
+
+      if (entries.length === 0) {
+        const emptyS = document.createElement("span");
+        emptyS.className = "muted small";
+        emptyS.textContent = amt > 0 ? "Private Supporter" : "Claim with donation";
+        sWrap.appendChild(emptyS);
+      } else {
+        entries.forEach(([label, url]) => {
+          const a = document.createElement("a");
+          a.className = "social-link";
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = `${label} ↗`;
+          sWrap.appendChild(a);
+        });
+      }
+      tdSocials.appendChild(sWrap);
+
+      tr.append(tdRank, tdName, tdAmt, tdChain, tdSocials);
+      donorsBody.appendChild(tr);
+    });
+  }
+
+  // GitHub Username Live Preview
+  const ghInput = el("githubInput");
+  const ghPreview = el("githubPreview");
+  if (ghInput && ghPreview) {
+    ghInput.addEventListener("input", () => {
+      const clean = ghInput.value.trim().replace(/^@/, "");
+      ghPreview.textContent = clean ? `github.com/${clean}` : "github.com/...";
+    });
+  }
+
+  async function parseJsonSafe(resp) {
+    const ct = (resp.headers.get("content-type") || "").toLowerCase();
+    if (ct.includes("application/json")) {
+      return await resp.json();
+    }
+    const txt = await resp.text();
+    throw new Error(resp.ok ? "Unexpected server response." : `Server returned HTTP ${resp.status}${txt ? "" : " error"}`);
+  }
+
+  // Contributor Application Submit
+  const contribForm = el("contribForm");
+  let lastSummaryText = "";
+  if (contribForm) {
+    contribForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = el("contribStatus");
+      const btn = el("contribSubmitBtn");
+      const panel = el("contribResultPanel");
+      const panelMsg = el("contribResultMsg");
+
+      const fd = new FormData(contribForm);
+      const payload = {
+        kind: "contributor",
+        name: String(fd.get("name") || "").trim(),
+        githubUsername: String(fd.get("githubUsername") || "").trim().replace(/^@/, ""),
+        email: String(fd.get("email") || "").trim(),
+        track: String(fd.get("track") || "").trim(),
+        experience: String(fd.get("experience") || "").trim(),
+        pitch: String(fd.get("pitch") || "").trim(),
+        agreed: Boolean(fd.get("agreed")),
+        website_hp: String(fd.get("website_hp") || "").trim(),
+      };
+
+      statusEl.className = "form-status";
+      statusEl.textContent = "Submitting application...";
+      btn.disabled = true;
+
+      try {
+        const resp = await fetch("/api/contribute", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await parseJsonSafe(resp);
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || "Please check all required fields.");
+        }
+
+        lastSummaryText = data.summaryText || "";
+        statusEl.className = "form-status ok";
+        statusEl.textContent = "Application ready!";
+        panel.classList.remove("hidden");
+
+        if (data.delivered === "telegram" || data.delivered === "webhook") {
+          panelMsg.textContent = `Thanks ${payload.name}! Your request for @${payload.githubUsername} was delivered directly to the maintainer for private repo review.`;
+        } else {
+          panelMsg.textContent = `Application validated for @${payload.githubUsername}! Copy or email the formatted application below directly to the project owner so they can grant private GitHub collaborator access.`;
+        }
+
+        const mailBtn = el("mailtoAppBtn");
+        if (mailBtn && project.contactEmail && !project.contactEmail.endsWith("@example.com")) {
+          const subj = encodeURIComponent(`Private Repo Contributor Request: @${payload.githubUsername}`);
+          const body = encodeURIComponent(lastSummaryText);
+          mailBtn.href = `mailto:${project.contactEmail}?subject=${subj}&body=${body}`;
+          mailBtn.classList.remove("hidden");
+        } else if (mailBtn) {
+          mailBtn.classList.add("hidden");
+        }
+
+        contribForm.reset();
+        if (ghPreview) ghPreview.textContent = "github.com/...";
+      } catch (err) {
+        statusEl.className = "form-status err";
+        statusEl.textContent = err.message || "Submission failed.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  if (el("copyAppBtn")) {
+    el("copyAppBtn").addEventListener("click", async () => {
+      if (!lastSummaryText) return;
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        showToast("Formatted application copied to clipboard");
+      } catch {
+        showToast("Clipboard permission denied");
+      }
+    });
+  }
+
+  // Donor TXID Claim Submit
+  if (claimForm) {
+    claimForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = el("claimStatus");
+      const btn = el("claimSubmitBtn");
+      const fd = new FormData(claimForm);
+      const payload = {
+        kind: "donor_claim",
+        name: String(fd.get("name") || "").trim(),
+        chain: String(fd.get("chain") || "").trim(),
+        amountUsd: Number(fd.get("amountUsd") || 0),
+        txid: String(fd.get("txid") || "").trim(),
+        socialUrl: String(fd.get("socialUrl") || "").trim(),
+        note: String(fd.get("note") || "").trim(),
+        website_hp: String(fd.get("website_hp") || "").trim(),
+      };
+
+      statusEl.className = "form-status";
+      statusEl.textContent = "Submitting TXID...";
+      btn.disabled = true;
+
+      try {
+        const resp = await fetch("/api/contribute", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await parseJsonSafe(resp);
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || "Invalid donation claim fields.");
+        }
+        statusEl.className = "form-status ok";
+        statusEl.textContent =
+          data.delivered === "telegram" || data.delivered === "webhook"
+            ? "TXID sent for verification & Top 10 listing!"
+            : "TXID validated! Send this hash to the project maintainer if Telegram relay is not configured yet.";
+        claimForm.reset();
+        if (activeWallet && el("claimChainInput")) {
+          el("claimChainInput").value = `${activeWallet.symbol} (${activeWallet.network})`;
+        }
+      } catch (err) {
+        statusEl.className = "form-status err";
+        statusEl.textContent = err.message || "Submission failed.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  // Scroll Reveal Animations (staggered, non-blocking, safe fallback)
+  const revealNodes = document.querySelectorAll(
+    ".section-head, .feature-card, .goal-panel, .wallet-panel, .donors-card, .contribute-info, .contrib-form"
+  );
+  if (!prefersReducedMotion && "IntersectionObserver" in window && revealNodes.length > 0) {
+    revealNodes.forEach((node, idx) => {
+      node.classList.add("reveal-item");
+      if (node.classList.contains("feature-card")) {
+        node.style.transitionDelay = `${(idx % 3) * 70}ms`;
+      }
+    });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            if (entry.target.classList.contains("goal-panel")) {
+              runGoalAnimation();
+            }
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+    revealNodes.forEach((node) => io.observe(node));
+  } else {
+    runGoalAnimation();
+  }
+})();

@@ -1,0 +1,9 @@
+{
+  "name": "cryptoscanner-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Crypto Scanner AI project landing page, private GitHub contributor application portal, $15K USDT training fundraiser, and Top 10 donor leaderboard — ready for Vercel.",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
