@@ -16,6 +16,18 @@
     showToast._t = setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
+  async function copyText(text, okMsg, errMsg = "Clipboard permission denied — copy text manually.") {
+    if (!text) return false;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(okMsg || "Copied to clipboard!");
+      return true;
+    } catch {
+      showToast(errMsg);
+      return false;
+    }
+  }
+
   function safeUrl(raw) {
     const s = String(raw || "").trim();
     if (!s) return "";
@@ -100,7 +112,7 @@
     } else {
       a.addEventListener("click", (ev) => {
         ev.preventDefault();
-        showToast("Set telegramBotUrl in website/data/site-config.js to link your @BotUsername!");
+        showToast("Telegram Bot link is being updated — use the Contact form below!");
       });
     }
   });
@@ -285,14 +297,13 @@
   }
 
   if (el("copyAddrBtn")) {
-    el("copyAddrBtn").addEventListener("click", async () => {
+    el("copyAddrBtn").addEventListener("click", () => {
       if (!activeWallet || !activeWallet.address) return;
-      try {
-        await navigator.clipboard.writeText(activeWallet.address);
-        showToast(`Copied ${activeWallet.network} address`);
-      } catch {
-        showToast("Copy blocked by browser — select the address text manually.");
-      }
+      copyText(
+        activeWallet.address,
+        `Copied ${activeWallet.network} address`,
+        "Copy blocked by browser — select the address text manually."
+      );
     });
   }
 
@@ -405,6 +416,115 @@
     throw new Error(resp.ok ? "Unexpected server response." : `Server returned HTTP ${resp.status}${txt ? "" : " error"}`);
   }
 
+  function buildPlainSummary(payload) {
+    if (payload.kind === "donor_claim") {
+      return [
+        "Donation Verification Claim",
+        `Donor: ${payload.name}`,
+        `Amount: ~$${Number(payload.amountUsd).toLocaleString("en-US")} (${payload.chain})`,
+        `TXID: ${payload.txid}`,
+        payload.socialUrl ? `Social: ${payload.socialUrl}` : "",
+        payload.note ? `Note: ${payload.note}` : "",
+      ].filter(Boolean).join("\n");
+    }
+    if (payload.kind === "contact") {
+      return [
+        `Website Contact (${hostDomain})`,
+        `Name: ${payload.name}`,
+        `Email: ${payload.email}`,
+        payload.telegram ? `Telegram: ${payload.telegram}` : "",
+        `Topic: ${payload.topic}`,
+        `Message: ${payload.message}`,
+      ].filter(Boolean).join("\n");
+    }
+    return [
+      "Private Repo Contributor Request",
+      `Name: ${payload.name}`,
+      `GitHub: https://github.com/${payload.githubUsername}`,
+      `Email: ${payload.email}`,
+      `Track: ${payload.track}`,
+      payload.experience ? `Experience: ${payload.experience}` : "",
+      `Proposal: ${payload.pitch}`,
+    ].filter(Boolean).join("\n");
+  }
+
+  function validateDirectPayload(p) {
+    if (p.website_hp) return null;
+    if (p.kind === "donor_claim") {
+      if (!p.name || !p.chain || !p.txid || !Number.isFinite(p.amountUsd) || p.amountUsd <= 0) {
+        return "Please enter your display name, network/chain, positive USD value, and transaction hash (TXID).";
+      }
+      return null;
+    }
+    if (p.kind === "contact") {
+      if (!p.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email) || !p.topic || !p.message) {
+        return "Please enter your Name, valid Email, Topic, and Message.";
+      }
+      return null;
+    }
+    const ghOk = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/.test(p.githubUsername || "");
+    if (!p.name || !ghOk || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email) || !p.track || !p.pitch || !p.agreed) {
+      return "Please complete Name, valid GitHub Username, valid Email, Track, Contribution Pitch, and NDA Agreement.";
+    }
+    return null;
+  }
+
+  async function submitFormPayload(payload) {
+    const rawWeb3Key = String(project.web3formsAccessKey || "").trim();
+    const web3Key = rawWeb3Key && !/^(PASTE_|YOUR_)/i.test(rawWeb3Key) ? rawWeb3Key : "";
+    const rawFormspree = safeUrl(project.formspreeUrl);
+    const formspreeUrl = rawFormspree && !/YOUR_/i.test(rawFormspree) ? rawFormspree : "";
+    if (web3Key || formspreeUrl) {
+      const errMsg = validateDirectPayload(payload);
+      if (errMsg) throw new Error(errMsg);
+      if (payload.website_hp) return { ok: true, delivered: "filtered", summaryText: "" };
+      const summaryText = buildPlainSummary(payload);
+      if (web3Key) {
+        const resp = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `${hostDomain} ${payload.kind.toUpperCase()}: ${payload.name}`,
+            from_name: payload.name,
+            replyto: payload.email || undefined,
+            message: summaryText,
+          }),
+        });
+        const data = await parseJsonSafe(resp);
+        if (!resp.ok || data.success === false) {
+          throw new Error(data.message || "Web3Forms delivery failed.");
+        }
+        return { ok: true, delivered: "web3forms", summaryText };
+      }
+      const resp = await fetch(formspreeUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.assign({}, payload, { _subject: `${hostDomain} ${payload.kind}: ${payload.name}` })),
+      });
+      const data = await parseJsonSafe(resp);
+      if (!resp.ok || data.ok === false) {
+        throw new Error((data.errors && data.errors[0] && data.errors[0].message) || data.error || "Formspree delivery failed.");
+      }
+      return { ok: true, delivered: "formspree", summaryText };
+    }
+
+    const resp = await fetch("/api/contribute", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await parseJsonSafe(resp);
+    if (!resp.ok || !data.ok) {
+      throw new Error(data.error || "Submission validation failed.");
+    }
+    return data;
+  }
+
+  function isDirectDelivery(data) {
+    return ["telegram", "webhook", "web3forms", "formspree"].includes(String((data && data.delivered) || ""));
+  }
+
   // Contributor Application Submit
   const contribForm = el("contribForm");
   let lastSummaryText = "";
@@ -434,25 +554,17 @@
       btn.disabled = true;
 
       try {
-        const resp = await fetch("/api/contribute", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const data = await parseJsonSafe(resp);
-        if (!resp.ok || !data.ok) {
-          throw new Error(data.error || "Please check all required fields.");
-        }
+        const data = await submitFormPayload(payload);
 
         lastSummaryText = data.summaryText || "";
         statusEl.className = "form-status ok";
-        statusEl.textContent = "Application ready!";
+        statusEl.textContent = isDirectDelivery(data) ? "Application sent!" : "Application ready!";
         panel.classList.remove("hidden");
 
-        if (data.delivered === "telegram" || data.delivered === "webhook") {
+        if (isDirectDelivery(data)) {
           panelMsg.textContent = `Thanks ${payload.name}! Your request for @${payload.githubUsername} was delivered directly to the maintainer for private repo review.`;
         } else {
-          panelMsg.textContent = `Application validated for @${payload.githubUsername}! Copy or email the formatted application below directly to the project owner so they can grant private GitHub collaborator access.`;
+          panelMsg.textContent = `Application validated for @${payload.githubUsername}! Copy the formatted application below or configure Web3Forms / Telegram relay.`;
         }
 
         const mailBtn = el("mailtoAppBtn");
@@ -477,14 +589,8 @@
   }
 
   if (el("copyAppBtn")) {
-    el("copyAppBtn").addEventListener("click", async () => {
-      if (!lastSummaryText) return;
-      try {
-        await navigator.clipboard.writeText(lastSummaryText);
-        showToast("Formatted application copied to clipboard");
-      } catch {
-        showToast("Clipboard permission denied");
-      }
+    el("copyAppBtn").addEventListener("click", () => {
+      if (lastSummaryText) copyText(lastSummaryText, "Formatted application copied to clipboard");
     });
   }
 
@@ -511,20 +617,11 @@
       btn.disabled = true;
 
       try {
-        const resp = await fetch("/api/contribute", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const data = await parseJsonSafe(resp);
-        if (!resp.ok || !data.ok) {
-          throw new Error(data.error || "Invalid donation claim fields.");
-        }
+        const data = await submitFormPayload(payload);
         statusEl.className = "form-status ok";
-        statusEl.textContent =
-          data.delivered === "telegram" || data.delivered === "webhook"
-            ? "TXID sent for verification & Top 10 listing!"
-            : "TXID validated! Send this hash to the project maintainer if Telegram relay is not configured yet.";
+        statusEl.textContent = isDirectDelivery(data)
+          ? "TXID sent for verification & Top 10 listing!"
+          : "TXID validated! Copy/send this hash to the project maintainer or configure Web3Forms / Telegram relay.";
         claimForm.reset();
         if (activeWallet && el("claimChainInput")) {
           el("claimChainInput").value = `${activeWallet.symbol} (${activeWallet.network})`;
@@ -573,17 +670,9 @@
       btn.disabled = true;
 
       try {
-        const resp = await fetch("/api/contribute", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const data = await parseJsonSafe(resp);
-        if (!resp.ok || !data.ok) {
-          throw new Error(data.error || "Please complete all required fields.");
-        }
+        const data = await submitFormPayload(payload);
         lastContactSummary = data.summaryText || "";
-        const deliveredDirect = data.delivered === "telegram" || data.delivered === "webhook";
+        const deliveredDirect = isDirectDelivery(data);
         statusEl.className = "form-status ok";
         statusEl.textContent = deliveredDirect ? "Message delivered!" : "Message prepared!";
         if (resultMsg) {

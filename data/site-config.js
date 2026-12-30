@@ -16,6 +16,8 @@ window.SITE_CONFIG = {
     telegramBotUrl: "https://t.me/", // Add your public bot link, e.g. https://t.me/YourMarketGPTBot
     telegramChannelUrl: "https://t.me/+06RObVwX6rRiYjg1", // Public alerts channel invite link
     contactEmail: "",  // Leave blank to keep owner email private (forms relay securely via /api/contribute)
+    web3formsAccessKey: "", // Easiest 1-line setup: get free Access Key at https://web3forms.com (keeps your email hidden)
+    formspreeUrl: "",       // Or paste Formspree endpoint URL, e.g. https://formspree.io/f/xxxxxxxx
   },
 
   fundraising: {

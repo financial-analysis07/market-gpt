@@ -202,20 +202,29 @@ module.exports = async function handler(req, res) {
   }
 
   let deliveredVia = "direct_summary";
+  let tgOk = false;
   try {
-    const tgOk = await sendTelegramNotice(htmlMsg);
-    if (tgOk) {
-      deliveredVia = "telegram";
-    } else {
+    tgOk = await sendTelegramNotice(htmlMsg);
+  } catch (err) {
+    console.error("Telegram relay warning:", err && err.message ? err.message : err);
+  }
+  if (tgOk) {
+    deliveredVia = "telegram";
+  } else {
+    try {
+      const titleMap = {
+        donor_claim: "Donor Verification Claim",
+        contact: "Website Contact / Free Access Approval Request",
+      };
       const whOk = await sendWebhookNotice({
-        title: kind === "donor_claim" ? "Donor Verification Claim" : "Contributor Access Request",
+        title: titleMap[kind] || "Contributor Access Request",
         plainSummary,
         data: structured,
       });
       if (whOk) deliveredVia = "webhook";
+    } catch (err) {
+      console.error("Webhook relay warning:", err && err.message ? err.message : err);
     }
-  } catch (err) {
-    console.error("Notification relay warning:", err && err.message ? err.message : err);
   }
 
   return res.status(200).json({

@@ -28,7 +28,7 @@ Edit `website/data/site-config.js`:
 3. Replace every `YOUR_*_ADDRESS` inside `wallets` with your actual deposit addresses (`TRC20`, `BEP20`, `SOL`, `BTC`, `ERC20`).
 4. Update `fundraising.raisedUsd` (or set `autoFromDonors: true` to sum `topDonors`) toward `goalUsd: 15000`.
 5. Update `topDonors` (ranks `#1`–`#10`) with verified donor names, amounts, and social URLs (`x`, `github`, `telegram`, `website`).
-6. Keep `project.contactEmail` empty (`""`) so your private email stays hidden (all Contact & Contributor forms relay cleanly through `/api/contribute` via Telegram/webhook).
+6. Keep `project.contactEmail` empty (`""`) so your private email stays hidden. For the **fastest 1-line setup** without any backend env variables, paste a free key from [web3forms.com](https://web3forms.com) into `project.web3formsAccessKey` (or a Formspree endpoint in `project.formspreeUrl`). Or use the built-in `/api/contribute` Telegram/webhook relay below.
 
 ---
 
