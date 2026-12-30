@@ -11,6 +11,24 @@ Vercel-ready project website featuring:
 
 ---
 
+### Quick Start for Users (Run Without Source Code Access)
+All AI models, signal logic, and keys run privately on the server. Users only clone this public client repository and run (zero `pip install` needed):
+
+```bash
+git clone https://github.com/financial-analysis07/market-gpt.git
+cd market-gpt
+python client/market_gpt_client.py
+```
+
+Or run single commands:
+```bash
+python client/market_gpt_client.py --url https://your-server-url --key YOUR_CLIENT_KEY top
+python client/market_gpt_client.py --url https://your-server-url --key YOUR_CLIENT_KEY breadth
+python client/market_gpt_client.py --url https://your-server-url --key YOUR_CLIENT_KEY analyze BTC/USDT
+```
+
+---
+
 ## 1. Before Deploying: Set Your Real Wallet Addresses & Top Donors
 
 Edit `website/data/site-config.js`:

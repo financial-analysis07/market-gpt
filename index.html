@@ -31,6 +31,7 @@
 
       <nav class="nav-links" id="navLinks">
         <a href="#architecture">Architecture</a>
+        <a href="#live-api">Use Live Engine</a>
         <a href="#donate">Donate ($15K Goal)</a>
         <a href="#top-donors">Top 10 Donors</a>
         <a href="#contribute" class="nav-cta">Request GitHub Access</a>
@@ -59,7 +60,8 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#donate" class="btn btn-primary">💎 Donate Crypto ($15K Goal)</a>
+          <a href="#live-api" class="btn btn-primary">⚡ Use Live Engine</a>
+          <a href="#donate" class="btn btn-secondary">💎 Donate Crypto ($15K Goal)</a>
           <a href="#contribute" class="btn btn-secondary">🤝 Contribute via GitHub</a>
           <a href="https://github.com/financial-analysis07/market-gpt" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="heroPublicInfoBtn">🌐 Public Info Repo</a>
         </div>
@@ -201,6 +203,74 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE ENGINE & ZERO-SOURCE THIN CLIENT -->
+    <section id="live-api" class="section container">
+      <div class="section-head">
+        <span class="section-kicker">PUBLIC READ-ONLY ACCESS • ZERO SOURCE EXPOSURE</span>
+        <h2>Use the <span class="gradient-text">Live Quant Engine</span> Directly</h2>
+        <p>
+          All FinRL models, tri-venue orderflow checks, and trading logic stay strictly locked on our private server.
+          Run live analysis right here in your browser or use the zero-secret CLI client from <code>financial-analysis07/market-gpt</code>.
+        </p>
+      </div>
+
+      <div class="live-api-grid">
+        <div class="glass-card live-console-card">
+          <div class="live-console-head">
+            <h3>🔍 Web Quant Terminal</h3>
+            <div class="live-quick-btns">
+              <button type="button" class="btn btn-outline btn-sm" id="btnLoadTopSetups">Top Setups</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnLoadBreadth">Market Breadth</button>
+            </div>
+          </div>
+
+          <form id="liveAnalyzeForm" class="live-analyze-form">
+            <input
+              type="text"
+              id="liveSymbolInput"
+              value="BTC/USDT"
+              maxlength="24"
+              placeholder="BTC/USDT, ETH/USDT, XAU/USD, AAPL/USD..."
+              aria-label="Market symbol to analyze"
+            />
+            <button type="submit" class="btn btn-primary" id="btnAnalyzeSymbol">Analyze</button>
+          </form>
+
+          <div class="quick-chip-row" aria-label="Popular symbols">
+            <button type="button" class="sym-chip" data-sym="BTC/USDT">BTC/USDT</button>
+            <button type="button" class="sym-chip" data-sym="ETH/USDT">ETH/USDT</button>
+            <button type="button" class="sym-chip" data-sym="SOL/USDT">SOL/USDT</button>
+            <button type="button" class="sym-chip" data-sym="XAU/USD">XAU/USD (Gold)</button>
+            <button type="button" class="sym-chip" data-sym="AAPL/USD">AAPL/USD</button>
+          </div>
+
+          <div id="liveApiOutput" class="live-api-output">
+            <p class="muted small" style="margin:0;">Click <strong>Analyze</strong>, <strong>Top Setups</strong>, or <strong>Market Breadth</strong> to query the private quant server via <code>/api/market</code>.</p>
+          </div>
+        </div>
+
+        <div class="glass-card thin-client-card">
+          <h3>💻 Run on Your PC (No Source Code Visible)</h3>
+          <p class="muted small">
+            Public users only download the lightweight client (<code>client/market_gpt_client.py</code>) — no Python strategies, weights, API keys, or bot tokens exist in the download.
+          </p>
+          <pre class="cli-code-box mono">git clone https://github.com/financial-analysis07/market-gpt.git
+cd market-gpt
+
+# Interactive mode (prompts once for server URL &amp; access key):
+python client/market_gpt_client.py
+
+# Or single-command queries:
+python client/market_gpt_client.py --url https://YOUR-API-URL --key YOUR_KEY top
+python client/market_gpt_client.py --url https://YOUR-API-URL --key YOUR_KEY analyze BTC/USDT</pre>
+          <div class="thin-client-notes">
+            <span>🔐 <strong>Server Protected:</strong> Your server enables <code>PUBLIC_API_ENABLED=true</code> + auto-generated <code>PUBLIC_API_KEY</code> in local <code>.env</code>.</span>
+            <span>🤖 <strong>Zero-Install Option:</strong> Message the official Telegram Bot or query via this website when Vercel env keys are linked.</span>
+          </div>
         </div>
       </div>
     </section>

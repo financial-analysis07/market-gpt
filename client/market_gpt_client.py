@@ -65,9 +65,62 @@ def _print_setup(s: dict) -> None:
         )
 
 
+def _interactive_loop(server_url: str, api_key: str) -> int:
+    if not server_url and sys.stdin and sys.stdin.isatty():
+        server_url = input("Engine Server URL (e.g. https://your-server.com): ").strip()
+    if not server_url:
+        print("Server URL is required.", file=sys.stderr)
+        return 2
+    if not api_key and sys.stdin and sys.stdin.isatty():
+        api_key = input("Client API Key (or leave blank if public proxy): ").strip()
+
+    print("\nMarket-GPT Thin Client Ready (all AI logic executes privately on server).")
+    print("Commands: top | breadth | health | <SYMBOL> (e.g. BTC/USDT, XAU/USD, AAPL/USD) | quit\n")
+    while True:
+        try:
+            cmd = input("market-gpt> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("")
+            return 0
+        if not cmd:
+            continue
+        low = cmd.lower()
+        if low in ("q", "quit", "exit"):
+            return 0
+        if low == "health":
+            res = _request_json(server_url, "/v1/health", api_key)
+            print(f"Server OK | Tier: {res.get('tier_label', res.get('tier', 'locked'))} | Scans: {res.get('scan_count', 0)}" if res.get("ok") else f"Error: {res.get('error')}")
+        elif low == "top":
+            res = _request_json(server_url, "/v1/top-setups", api_key)
+            if not res.get("ok"):
+                print(f"Error: {res.get('error')}")
+            else:
+                setups = res.get("setups") or []
+                if not setups:
+                    print("No active top setups yet.")
+                for s in setups:
+                    _print_setup(s)
+        elif low == "breadth":
+            res = _request_json(server_url, "/v1/market-breadth", api_key)
+            if not res.get("ok"):
+                print(f"Error: {res.get('error')}")
+            else:
+                b = res.get("breadth") or {}
+                print(f"Environment: {b.get('environment', 'N/A')} | Stance: {b.get('stance', 'N/A')}")
+                print(f"Above 20 EMA: {b.get('above_20_ema_pct', 'N/A')}% | A/D Ratio: {b.get('ad_ratio', 'N/A')}")
+        else:
+            sym = low[8:].strip() if low.startswith("analyze ") else cmd
+            q = urllib.parse.urlencode({"symbol": sym.upper()})
+            res = _request_json(server_url, f"/v1/analyze?{q}", api_key)
+            if not res.get("ok"):
+                print(f"Error: {res.get('error')}")
+            else:
+                _print_setup(res.get("analysis") or {})
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Market-GPT Thin Client (Connects to Private Quant Engine)")
-    parser.add_argument("command", choices=["health", "top", "breadth", "analyze"], help="Action to run")
+    parser.add_argument("command", nargs="?", choices=["health", "top", "breadth", "analyze", "interactive"], default="interactive", help="Action to run")
     parser.add_argument("symbol", nargs="?", default="BTC/USDT", help="Symbol for 'analyze' (e.g. BTC/USDT, XAU/USD, AAPL/USD)")
     parser.add_argument("--url", default=os.getenv("MARKET_GPT_SERVER_URL", ""), help="Private server base URL")
     parser.add_argument("--key", default=os.getenv("MARKET_GPT_API_KEY", ""), help="Client Bearer API key")
@@ -75,6 +128,9 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     server_url = str(args.url or "").strip()
+    if args.command == "interactive":
+        return _interactive_loop(server_url, str(args.key or "").strip())
+
     if not server_url:
         print("Set MARKET_GPT_SERVER_URL or pass --url https://your-server", file=sys.stderr)
         return 2

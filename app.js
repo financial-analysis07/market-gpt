@@ -513,9 +513,134 @@
     });
   }
 
+  // Live Quant Terminal (/api/market server-side proxy)
+  const liveOutput = el("liveApiOutput");
+  const liveForm = el("liveAnalyzeForm");
+  const liveInput = el("liveSymbolInput");
+  const btnTop = el("btnLoadTopSetups");
+  const btnBreadth = el("btnLoadBreadth");
+
+  function clearEl(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function appendLine(parent, label, value) {
+    const row = document.createElement("div");
+    row.className = "live-stat-item";
+    const lbl = document.createElement("span");
+    lbl.className = "muted small";
+    lbl.textContent = label;
+    const val = document.createElement("strong");
+    val.className = "mono";
+    val.textContent = value;
+    row.appendChild(lbl);
+    row.appendChild(val);
+    parent.appendChild(row);
+  }
+
+  function renderSetupCard(s) {
+    const card = document.createElement("div");
+    card.className = "live-setup-card";
+    const head = document.createElement("div");
+    head.className = "live-setup-head";
+    const title = document.createElement("strong");
+    title.textContent = `[${s.grade || "?"}] ${s.side || "BUY"} ${s.symbol || ""}`;
+    const conf = document.createElement("span");
+    conf.className = "live-conf-pill mono";
+    const confNum = typeof s.confidence === "number" ? `${s.confidence.toFixed(1)}%` : "N/A";
+    conf.textContent = `Conf ${confNum}`;
+    head.appendChild(title);
+    head.appendChild(conf);
+    card.appendChild(head);
+
+    const grid = document.createElement("div");
+    grid.className = "live-stat-grid";
+    const px = typeof s.current_price === "number" ? `$${s.current_price.toLocaleString("en-US", { maximumFractionDigits: 6 })}` : "N/A";
+    appendLine(grid, "Price", px);
+    appendLine(grid, "Strategy / Regime", `${s.strategy || "-"} / ${s.regime || "-"}`);
+    const tp = s.trade_plan || {};
+    if (tp.entry_price) {
+      appendLine(grid, "Entry / SL", `${tp.entry_price} / ${tp.stop_price || "-"}`);
+      appendLine(grid, "TP1 / TP2 (R:R)", `${tp.target_price || "-"} / ${tp.target_price_2 || "-"} (${tp.rr_ratio || "-"})`);
+    }
+    card.appendChild(grid);
+    return card;
+  }
+
+  async function queryLiveMarket(url) {
+    if (!liveOutput) return;
+    clearEl(liveOutput);
+    const loading = document.createElement("p");
+    loading.className = "muted small";
+    loading.textContent = "Querying private quant engine...";
+    liveOutput.appendChild(loading);
+    try {
+      const resp = await fetch(url);
+      const data = await parseJsonSafe(resp);
+      clearEl(liveOutput);
+      if (data && data.configured === false) {
+        const msg = document.createElement("p");
+        msg.className = "muted small";
+        msg.textContent = data.message || "Set MARKET_GPT_SERVER_URL and MARKET_GPT_API_KEY in Vercel Project Settings to enable live browser queries.";
+        liveOutput.appendChild(msg);
+        return;
+      }
+      if (!resp.ok || !data || !data.ok) {
+        throw new Error((data && data.error) || `Request failed (${resp.status})`);
+      }
+      if (Array.isArray(data.setups)) {
+        if (data.setups.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "muted small";
+          empty.textContent = "No active top setups right now.";
+          liveOutput.appendChild(empty);
+        } else {
+          data.setups.forEach((s) => liveOutput.appendChild(renderSetupCard(s)));
+        }
+      } else if (data.breadth) {
+        const b = data.breadth;
+        const box = document.createElement("div");
+        box.className = "live-setup-card";
+        const grid = document.createElement("div");
+        grid.className = "live-stat-grid";
+        appendLine(grid, "Environment", String(b.environment || "N/A"));
+        appendLine(grid, "Stance", String(b.stance || "N/A"));
+        appendLine(grid, "Above 20 EMA", b.above_20_ema_pct != null ? `${b.above_20_ema_pct}%` : "N/A");
+        appendLine(grid, "Advance / Decline", String(b.ad_ratio ?? "N/A"));
+        box.appendChild(grid);
+        liveOutput.appendChild(box);
+      } else if (data.analysis) {
+        liveOutput.appendChild(renderSetupCard(data.analysis));
+      }
+    } catch (err) {
+      clearEl(liveOutput);
+      const errP = document.createElement("p");
+      errP.className = "form-status err";
+      errP.textContent = err.message || "Live query failed.";
+      liveOutput.appendChild(errP);
+    }
+  }
+
+  if (liveForm && liveInput) {
+    liveForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sym = String(liveInput.value || "BTC/USDT").trim().toUpperCase();
+      queryLiveMarket(`/api/market?action=analyze&symbol=${encodeURIComponent(sym)}`);
+    });
+  }
+  document.querySelectorAll(".sym-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const sym = chip.dataset.sym || "BTC/USDT";
+      if (liveInput) liveInput.value = sym;
+      queryLiveMarket(`/api/market?action=analyze&symbol=${encodeURIComponent(sym)}`);
+    });
+  });
+  if (btnTop) btnTop.addEventListener("click", () => queryLiveMarket("/api/market?action=top"));
+  if (btnBreadth) btnBreadth.addEventListener("click", () => queryLiveMarket("/api/market?action=breadth"));
+
   // Scroll Reveal Animations (staggered, non-blocking, safe fallback)
   const revealNodes = document.querySelectorAll(
-    ".section-head, .feature-card, .goal-panel, .wallet-panel, .donors-card, .contribute-info, .contrib-form"
+    ".section-head, .feature-card, .live-console-card, .thin-client-card, .goal-panel, .wallet-panel, .donors-card, .contribute-info, .contrib-form"
   );
   if (!prefersReducedMotion && "IntersectionObserver" in window && revealNodes.length > 0) {
     revealNodes.forEach((node, idx) => {
