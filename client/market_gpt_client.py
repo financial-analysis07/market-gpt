@@ -107,9 +107,17 @@ def detect_cluster_hardware(node_name: str = "") -> dict:
     }
 
 
+def _should_use_web_relay(base_url: str, api_key: str) -> bool:
+    if not api_key:
+        return True
+    host = (urllib.parse.urlparse(base_url).hostname or "").lower()
+    default_host = (urllib.parse.urlparse(DEFAULT_SERVER_URL).hostname or "marketgpt.in").lower()
+    return host in (default_host, f"www.{default_host}")
+
+
 def _post_json(base_url: str, action: str, payload: dict, api_key: str = "", timeout: float = 20.0) -> dict:
     clean_base = str(base_url or DEFAULT_SERVER_URL).strip().rstrip("/") or DEFAULT_SERVER_URL
-    use_relay = (not api_key) or ("marketgpt.in" in clean_base.lower())
+    use_relay = _should_use_web_relay(clean_base, api_key)
     url = clean_base + _build_path(action, use_web_relay=use_relay)
     headers = {
         "Accept": "application/json",
@@ -138,7 +146,7 @@ def _post_json(base_url: str, action: str, payload: dict, api_key: str = "", tim
 
 def _request_json(base_url: str, action: str, api_key: str = "", timeout: float = 20.0) -> dict:
     clean_base = str(base_url or DEFAULT_SERVER_URL).strip().rstrip("/") or DEFAULT_SERVER_URL
-    use_relay = (not api_key) or ("marketgpt.in" in clean_base.lower())
+    use_relay = _should_use_web_relay(clean_base, api_key)
     url = clean_base + _build_path(action, use_web_relay=use_relay)
     headers = {
         "Accept": "application/json",
@@ -270,7 +278,7 @@ def main(argv=None) -> int:
     parser.add_argument("--key", default=os.getenv("MARKET_GPT_API_KEY", ""), help="Optional cluster relay token")
     parser.add_argument("--name", default="", help="Optional custom node alias when running 'join'")
     parser.add_argument("--once", action="store_true", help="Register once and exit cleanly (for 'join')")
-    parser.add_argument("--interval", type=int, default=60, help="Refresh seconds for 'watch' / 'join'")
+    parser.add_argument("--interval", type=int, default=None, help="Refresh seconds (join defaults to 45s, watch to 60s)")
     parser.add_argument("--json", action="store_true", help="Print raw JSON output")
     args = parser.parse_args(argv)
 

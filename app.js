@@ -342,15 +342,18 @@
 
       const tdName = document.createElement("td");
       tdName.dataset.label = "Donor";
+      const nameStack = document.createElement("div");
+      nameStack.className = "donor-name-stack";
       const strongName = document.createElement("strong");
       strongName.textContent = d.name || `Supporter #${rank}`;
-      tdName.appendChild(strongName);
+      nameStack.appendChild(strongName);
       if (d.note) {
         const noteSpan = document.createElement("span");
         noteSpan.className = "donor-note";
         noteSpan.textContent = d.note;
-        tdName.appendChild(noteSpan);
+        nameStack.appendChild(noteSpan);
       }
+      tdName.appendChild(nameStack);
 
       const tdAmt = document.createElement("td");
       tdAmt.dataset.label = "Contribution";

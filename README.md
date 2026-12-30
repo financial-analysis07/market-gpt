@@ -54,4 +54,3 @@ cd market-gpt
 python client/market_gpt_client.py join
 python client/market_gpt_client.py cluster
 ```
-4. Click **Deploy**.
